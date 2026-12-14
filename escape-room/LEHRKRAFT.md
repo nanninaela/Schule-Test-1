@@ -1,6 +1,6 @@
 # Escape Room „Heiligabend im Kaufhaus“: Hinweise für die Lehrkraft
 
-**Fach:** Evangelische Religion · **Zielgruppe:** Kaufleute im Einzelhandel / Verkäufer, 1. Ausbildungsjahr (ca. 17–35 Jahre) · **Dauer:** ca. 45 Minuten · **Gerät:** eigenes Handy, Browser, Internet
+**Fach:** Evangelische Religion · **Zielgruppe:** Kaufleute im Einzelhandel / Verkäufer, 1. Ausbildungsjahr (ca. 17–35 Jahre) · **Dauer:** ca. 45 Minuten · **Gerät:** eigenes Handy, Browser, Internet · **Anrede im Spiel:** Sie-Form
 
 ## Die Geschichte
 
@@ -37,12 +37,12 @@ Der Timer läuft nach 45 Minuten weiter („+mm:ss“), niemand fliegt raus. Der
 
 ## Fragen der Denkpausen (für die Auswertung)
 
-1. Die Hirten hatten Nachtschicht. Was wünschst du dir, wenn du kurz vor Heiligabend arbeitest, von Kundschaft oder Vorgesetzten?
+1. Die Hirten hatten Nachtschicht. Was wünschen Sie sich, wenn Sie kurz vor Heiligabend arbeiten, von Kundschaft oder Vorgesetzten?
 2. Im Laden beginnt Weihnachten im September. Was geht verloren, wenn man auf nichts mehr warten muss?
-3. Was steht für dich an Weihnachten im Mittelpunkt (Luther: Christus statt Gabenbringer, Handel: Umsatz)?
-4. Wo begegnen dir im Laden oder davor Menschen, die Hilfe brauchen? Was könnte man konkret tun?
+3. Was steht für Sie an Weihnachten im Mittelpunkt (Luther: Christus statt Gabenbringer, Handel: Umsatz)?
+4. Wo begegnen Ihnen im Laden oder davor Menschen, die Hilfe brauchen? Was könnte man konkret tun?
 5. „Friede auf Erden“ an der Kasse: eine stressige Situation aus dem Weihnachtsgeschäft und was hilft, ruhig zu bleiben.
-6. Evangelium heißt „gute Nachricht“. Welche gute Nachricht würdest du jemandem bringen?
+6. Evangelium heißt „gute Nachricht“. Welche gute Nachricht würden Sie jemandem bringen?
 
 ## Hinweise zu den Inhalten
 
