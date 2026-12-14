@@ -63,3 +63,13 @@ Weitere Impulse für das Gespräch: Was geht verloren, wenn der Lebkuchen schon 
 - Bibelzitate nach der Lutherbibel 1912 (gemeinfrei), teils leicht in heutiges Deutsch übertragen.
 - Dass Luther das Christkind „eingeführt“ hat, wird ihm zugeschrieben. Im Spiel ist es deshalb vorsichtig formuliert.
 - Wicherns Kranz hatte je nach Jahr unterschiedlich viele Kerzen. Für das Rätsel gilt die im Spiel genannte Regel (eine Kerze für jeden Tag vom 1. Advent bis einschließlich Heiligabend).
+
+## Link für die Klasse (GitHub Pages)
+
+Der claude.ai-Link öffnet auf Handys mit installierter Claude-App die App statt des Spiels. Zuverlässiger ist die Adresse über GitHub Pages:
+
+**https://nanninaela.github.io/Schule-Test-1/escape-room/**
+
+Einmalig einschalten: auf github.com im Repository `Schule-Test-1` unter *Settings → Pages* bei *Branch* `claude/wonderful-cori-700axq` und Ordner `/ (root)` wählen und speichern. Nach 1–2 Minuten ist die Seite erreichbar. QR-Codes dafür: `QR-Code_Tafel_Web.png` und `QR-Code_Escape-Room_Web.png`.
+
+Hinweis: Das Repository ist öffentlich. Diese Datei mit den Lösungen ist damit grundsätzlich für alle auffindbar.

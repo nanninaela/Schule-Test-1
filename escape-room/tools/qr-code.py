@@ -1,11 +1,13 @@
 import qrcode
 from PIL import Image, ImageDraw, ImageFont
-URL = "https://claude.ai/artifact/HwpdGsfDkda3NUwkkYdoz2"
+import sys
+URL = sys.argv[1] if len(sys.argv) > 1 else "https://nanninaela.github.io/Schule-Test-1/escape-room/"
+SUF = sys.argv[2] if len(sys.argv) > 2 else ""
 q = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=20, border=2)
 q.add_data(URL); q.make(fit=True)
 code = q.make_image(fill_color="#0c2621", back_color="white").convert("RGB")
 # Plain QR code
-code.save("escape-room/QR-Code_Escape-Room.png")
+code.save(f"escape-room/QR-Code_Escape-Room{SUF}.png")
 # Projector slide 16:9
 W, H = 1920, 1080
 img = Image.new("RGB", (W, H), "#0c2621")
@@ -34,7 +36,7 @@ y = 620
 for n, t in lines:
     d.text((x, y), n, font=bold, fill="#f4c44f"); d.text((x + 60, y), t, font=mid, fill="white"); y += 70
 d.text((x, 870), "30 Minuten · 6 Stationen · 1 Lösungswort", font=small, fill="#a9c4ba")
-d.text((x, 920), URL.replace("https://", ""), font=small, fill="#a9c4ba")
+d.text((x, 920), URL.replace("https://", "").rstrip("/"), font=small, fill="#a9c4ba")
 d.rectangle((0, H - 18, W, H), fill="#d62839")
-img.save("escape-room/QR-Code_Tafel.png")
+img.save(f"escape-room/QR-Code_Tafel{SUF}.png")
 print("ok")
