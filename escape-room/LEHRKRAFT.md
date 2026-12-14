@@ -11,11 +11,11 @@ Die Spielenden sind Azubis im fiktiven „Kaufhaus Morgenstern“. An Heiligaben
 | Zeit | Phase |
 |---|---|
 | 5 min | Einstieg: Link verteilen, Einzel- oder Partnerarbeit festlegen |
-| 5 min | Infotext lesen (im Spiel vor dem Start, die Uhr läuft noch nicht; alternativ ausgedruckt, siehe `INFOTEXT.md`) |
+| 5 min | Infotext lesen (im Spiel vor dem Start, die Uhr läuft noch nicht; alternativ ausgedruckt: `Infotext_Weihnachten.docx`) |
 | 30 min | Escape Room (6 Stationen à ca. 4 min, dazu das Finale) |
 | Folgestunde | Auswertung der „Denkpausen“ im Unterrichtsgespräch |
 
-Vor dem Start lesen alle den **Infotext** (`INFOTEXT.md`, ca. 600 Wörter). Er enthält das Wissen für alle Rätsel. Im Spiel kann er nach dem Start nicht mehr geöffnet werden; der erste Tipp jeder Station verweist auf den passenden Abschnitt.
+Vor dem Start lesen alle den **Infotext** (`Infotext_Weihnachten.docx` zum Ausdrucken, `INFOTEXT.md`, ca. 600 Wörter). Er enthält das Wissen für alle Rätsel. Im Spiel kann er nach dem Start nicht mehr geöffnet werden; der erste Tipp jeder Station verweist auf den passenden Abschnitt.
 
 An den Stationen 1, 4 und 5 schreiben die Spielenden eine **Denkpause** (mindestens ein Satz). Am Ende sehen sie alle ihre Antworten und können sie kopieren oder einen Screenshot machen. Diese Antworten sind gut als Grundlage für das Unterrichtsgespräch geeignet.
 
@@ -35,7 +35,11 @@ Der Timer läuft nach 30 Minuten weiter („+mm:ss“), niemand fliegt raus. Der
 
 ## Tipps und Lehrkraft-Code
 
-- Jede Station hat drei Tipps, der dritte ist die Lösung. Die Zahl der genutzten Tipps steht am Ende.
+- Jede Station hat drei Tipps, der dritte ist die Lösung. Damit niemand nur die Tipps abruft, gibt es zwei Hürden:
+  - **Erst selbst probieren:** Tipp 1 gibt es nach 2 Fehlversuchen an der Station, Tipp 2 nach 4, die Lösung nach 6. Es zählen nur falsche Antworten, die sich von der vorigen unterscheiden. Mehrmals auf „Prüfen“ tippen oder unvollständige Antworten zählen nicht.
+  - **Tipps kosten Zeit:** Tipp 1 +1 Minute, Tipp 2 +2 Minuten, Lösung +4 Minuten. Die Strafzeit wird sofort von der Uhr abgezogen.
+- Am Ende stehen die Zahl der Tipps und die Strafzeit auf dem Ergebnisbildschirm.
+- Die Werte lassen sich in `index.html` ändern (`PEN` für die Strafzeit in Sekunden, `NEED` für die nötigen Fehlversuche).
 - Hängt jemand fest oder klemmt die Technik, gibt man unter „Tipps“ den **Lehrkraft-Code `JOSEF1517`** ein und tippt auf „Station freigeben“. Am Ende wird vermerkt, welche Station freigegeben wurde. Den Code nicht weitersagen.
 
 ## Fragen der Denkpausen (für die Auswertung)

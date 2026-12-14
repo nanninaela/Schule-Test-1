@@ -262,7 +262,10 @@ const ST = [
 const INFO = [["Die Weihnachtsgeschichte (Lukas 2)","<p>Der römische Kaiser Augustus befiehlt, dass sich alle Menschen in seinem Reich in Steuerlisten eintragen lassen. Deshalb zieht Josef mit seiner schwangeren Verlobten Maria von Nazareth nach Bethlehem. Dort ist in der Herberge kein Platz für sie. Maria bringt ihren Sohn Jesus zur Welt und legt ihn in eine Futterkrippe.</p><p>In derselben Nacht bewachen Hirten draußen auf dem Feld ihre Herde. Ein Engel erscheint ihnen und sagt: <b>„Fürchtet euch nicht! Siehe, ich verkündige euch große Freude …“</b> Dann singen viele Engel: <b>„Ehre sei Gott in der Höhe und Friede auf Erden.“</b> Die Hirten machen sich auf, finden das Kind und erzählen allen, was sie gehört haben.</p><p>Hirten hatten damals wenig Ansehen: Sie arbeiteten nachts, draußen und für wenig Geld. Ausgerechnet sie erfahren die gute Nachricht als Erste.</p>"],["Die Weisen aus dem Morgenland (Matthäus 2)","<p>Das Matthäusevangelium erzählt von Weisen (Sterndeutern), die einem Stern folgen. Sie bringen dem Kind <b>drei Geschenke: Gold, Weihrauch und Myrrhe.</b> Wie viele Weise es waren, steht nicht in der Bibel – auf „drei“ kam man wegen der drei Geschenke. Zu Königen wurden sie erst in späteren Legenden.</p>"],["Warten lernen: Wicherns Adventskranz","<p>Johann Hinrich Wichern (1808–1881) war evangelischer Theologe in Hamburg. Im „Rauhen Haus“ nahm er Kinder und Jugendliche aus armen Familien auf. Weil sie im Advent ständig fragten: „Wann ist endlich Weihnachten?“, baute er 1839 aus einem alten Wagenrad einen Kranz.</p><p>Für jeden Tag bis Weihnachten gab es eine Kerze: <b>eine große weiße für jeden Sonntag, eine kleine rote für jeden Werktag.</b> Jeden Tag wurde eine Kerze mehr angezündet. Daraus entstand unser Adventskranz mit vier Kerzen.</p><p>Der Advent beginnt am vierten Sonntag vor Weihnachten. <b>2026 ist der 1. Advent am 29. November.</b> Wichern gründete außerdem die „Innere Mission“, aus der die heutige Diakonie hervorging.</p>"],["Wer bringt die Geschenke?","<p>Früher bekamen Kinder ihre Geschenke am Nikolaustag, dem 6. Dezember. Martin Luther lehnte es ab, Heilige zu verehren und zu ihnen zu beten: <b>Evangelische Christen beten direkt zu Gott, nicht zu Heiligen.</b> Im Mittelpunkt sollte Christus stehen.</p><p>Luther wird zugeschrieben, dass er das Schenken auf Weihnachten verlegte. Die Gaben brachte nun der „Heilige Christ“ – daraus wurde <b>das Christkind (16. Jahrhundert)</b>. Der Weihnachtsmann entwickelte sich erst im <b>19. Jahrhundert</b>.</p><p>Übrigens: <b>Die Bibel nennt kein Geburtsdatum Jesu.</b> Der 25. Dezember ist erst seit dem 4. Jahrhundert als Fest belegt. An Weihnachten feiern Christinnen und Christen die Geburt Jesu, an Ostern seine Auferstehung.</p>"],["Nächstenliebe (Matthäus 25)","<p>Jesus erzählt vom Weltgericht und sagt:</p><div class=\"note gold\">„Ich bin hungrig gewesen, und ihr habt mir zu essen gegeben. Ich bin durstig gewesen, und ihr habt mir zu trinken gegeben. Ich bin ein Fremder gewesen, und ihr habt mich aufgenommen. Ich bin nackt gewesen, und ihr habt mich gekleidet. Ich bin krank gewesen, und ihr habt mich besucht. Ich bin im Gefängnis gewesen, und ihr seid zu mir gekommen. … Was ihr getan habt einem von diesen meinen geringsten Brüdern, das habt ihr mir getan.“</div><p>Seit 1959 sammeln die evangelischen Kirchen im Advent für <b>„Brot für die Welt“</b>. Die Kollekte an Heiligabend ist in vielen Gottesdiensten für dieses Hilfswerk bestimmt.</p>"],["Luthers Weihnachtslied","<p>Um 1535 schrieb Martin Luther für die Weihnachtsfeier mit seinen Kindern das Lied „Vom Himmel hoch, da komm ich her“. In der ersten Strophe spricht der Engel:</p><div class=\"note gold\">Vom Himmel hoch, da komm ich her,<br>ich bring euch gute neue Mär;<br>der guten Mär bring ich so viel,<br>davon ich singn und sagen will.</div><p>„Mär“ ist ein altes Wort für Nachricht. Die gute Nachricht heißt auf Griechisch <b>„Evangelium“</b> – davon hat die evangelische Kirche ihren Namen.</p>"]];
 
 /* ---------- Zustand ---------- */
-const fresh = () => ({name:'', start:0, end:0, st:0, phase:'intro', hints:{}, notes:{}, skipped:[]});
+const fresh = () => ({name:'', start:0, end:0, st:0, phase:'intro', hints:{}, notes:{}, skipped:[], tries:{}, pen:0});
+const PEN = [60, 120, 240];   // Strafzeit in Sekunden für Tipp 1, Tipp 2, Lösung
+const NEED = [2, 4, 6];       // nötige Fehlversuche an der Station vor Tipp 1, Tipp 2, Lösung
+let lastTry = '';
 let S = fresh();
 try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && typeof v.st === 'number') S = Object.assign(fresh(), v); } catch(e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
@@ -273,7 +276,7 @@ const fmt = s => { s = Math.max(0, Math.round(s)); return String(Math.floor(s/60
 function tick(){
   const clock = $('#clock'), t = $('#time');
   if (!S.start) { t.textContent = '30:00'; clock.classList.remove('over'); return; }
-  const used = ((S.end || Date.now()) - S.start) / 1000, left = TOTAL - used;
+  const used = ((S.end || Date.now()) - S.start) / 1000 + (S.pen || 0), left = TOTAL - used;
   t.textContent = left >= 0 ? fmt(left) : '+' + fmt(-left);
   clock.classList.toggle('over', left < 0);
 }
@@ -328,7 +331,7 @@ function intro(app){
     <h3>So funktioniert's</h3>
     <p>An jeder Station lösen Sie ein Rätsel und finden einen <b>goldenen Buchstaben</b>. Am Ende ergeben die Buchstaben das Wort, mit dem Sie die Ausgangstür öffnen. An drei Stationen schreiben Sie kurz Ihre Gedanken auf – die brauchen Sie später im Unterricht.</p>
     <div class="note gold"><b>Vor dem Start:</b> Sie lesen zuerst einen kurzen Infotext (ca. 5 Minuten). Er enthält alles, was Sie für die Rätsel brauchen. Lesen Sie genau – während des Spiels können Sie ihn nicht mehr öffnen. Die Uhr läuft erst danach.</div>
-    <p class="small">Wenn Sie feststecken, gibt es pro Station drei Tipps. Ihr Fortschritt wird auf diesem Handy gespeichert.</p>
+    <p class="small">Wenn Sie feststecken, gibt es pro Station drei Tipps – aber erst nach eigenen Versuchen, und jeder Tipp kostet Zeit. Ihr Fortschritt wird auf diesem Handy gespeichert.</p>
     <label for="nm">Ihr Name oder Teamname</label>
     <input id="nm" type="text" maxlength="40" autocomplete="off" value="${esc(S.name)}" placeholder="z. B. Lea & Tim">
     <div class="fb no" id="fb" hidden></div>
@@ -369,7 +372,7 @@ function station(app){
       if (s.think && v.length < 15) { const f = $('#fb'); f.hidden = false; f.textContent = 'Schreiben Sie bitte noch etwas mehr – ein ganzer Satz reicht.'; return; }
       if (s.think) S.notes[i] = v;
       if (i < ST.length - 1) { S.st++; S.phase = 'puzzle'; } else { S.phase = 'final'; }
-      save(); tmp = {}; render(); scrollTo(0,0);
+      save(); tmp = {}; lastTry = ''; render(); scrollTo(0,0);
     };
     return;
   }
@@ -379,7 +382,7 @@ function station(app){
       <p>${s.task}</p><div id="pz"></div>
       <div class="fb" id="fb" hidden></div>
       <div class="row"><button class="btn wide" id="chk">Prüfen</button></div>
-      <details class="hints" id="hd"><summary>Tipps (${(S.hints[i]||0)} von 3 genutzt)</summary><div id="hl"></div></details>
+      <details class="hints" id="hd"><summary>Tipps</summary><div id="hl"></div></details>
     </div>`;
   PZ[s.type](s, $('#pz'));
   hints(i);
@@ -388,7 +391,10 @@ function station(app){
     const f = $('#fb');
     f.hidden = false;
     if (ok === true) { solve(); return; }
-    f.className = 'fb no'; f.textContent = ok || 'Das stimmt noch nicht. Versuchen Sie es noch einmal oder holen Sie sich einen Tipp.';
+    const incomplete = typeof ok === 'string' && ok[0] === '!';
+    const key = JSON.stringify({...tmp, sh: 0});
+    if (!incomplete && key !== lastTry) { lastTry = key; S.tries[i] = (S.tries[i] || 0) + 1; save(); hints(i); }
+    f.className = 'fb no'; f.textContent = (incomplete ? ok.slice(1) : ok) || 'Das stimmt noch nicht. Versuchen Sie es noch einmal.';
     const c = f.closest('.card'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
   };
 }
@@ -396,13 +402,17 @@ function station(app){
 function solve(){ S.phase = 'reward'; save(); render(); scrollTo(0,0); }
 
 function hints(i){
-  const s = ST[i], n = S.hints[i] || 0, box = $('#hl');
-  box.innerHTML = s.hints.slice(0,n).map((h,k) => `<div class="hint"><b>Tipp ${k+1}:</b> ${esc(h)}</div>`).join('') +
-    (n < 3 ? `<button class="btn ghost" id="hb">${n === 2 ? 'Lösung anzeigen' : 'Tipp ' + (n+1) + ' anzeigen'}</button>` : '') +
+  const s = ST[i], n = S.hints[i] || 0, box = $('#hl'), tr = S.tries[i] || 0;
+  const name = n === 2 ? 'Lösung' : 'Tipp ' + (n+1), rest = n < 3 ? NEED[n] - tr : 0;
+  box.innerHTML = `<p class="small">Tipps gibt es erst, wenn Sie es selbst versucht haben, und jeder Tipp kostet Zeit: Tipp 1 +1 Min., Tipp 2 +2 Min., Lösung +4 Min. Nur falsche, verschiedene Antworten zählen als Versuch.</p>` +
+    s.hints.slice(0,n).map((h,k) => `<div class="hint"><b>${k === 2 ? 'Lösung' : 'Tipp ' + (k+1)}</b> <span class="small">(+${PEN[k]/60} Min.)</span><br>${esc(h)}</div>`).join('') +
+    (n < 3 ? (rest > 0
+      ? `<button class="btn ghost" disabled style="opacity:.55;cursor:not-allowed">${name}: noch ${rest} ${rest === 1 ? 'Versuch' : 'Versuche'} nötig</button>`
+      : `<button class="btn ghost" id="hb">${name} anzeigen (+${PEN[n]/60} Min.)</button>`) : '') +
     `<p class="small" style="margin-top:12px"><label for="mc" style="display:inline;font-weight:400">Lehrkraft-Code:</label> <input id="mc" type="text" style="width:150px;min-height:40px;display:inline-block" autocomplete="off"> <button class="btn ghost" id="mb" style="min-height:40px;padding:6px 14px">Station freigeben</button></p>`;
-  $('#hd').querySelector('summary').textContent = `Tipps (${n} von 3 genutzt)`;
+  $('#hd').querySelector('summary').textContent = `Tipps (${n} von 3 genutzt · ${tr} ${tr === 1 ? 'Fehlversuch' : 'Fehlversuche'})`;
   const hb = $('#hb');
-  if (hb) hb.onclick = () => ask(n === 2 ? 'Wollen Sie sich wirklich die Lösung anzeigen lassen?' : 'Tipp ' + (n+1) + ' anzeigen? Genutzte Tipps werden am Ende angezeigt.', () => { S.hints[i] = n + 1; save(); hints(i); $('#hd').open = true; });
+  if (hb) hb.onclick = () => ask(`${name} anzeigen? Dafür ${PEN[n] === 60 ? 'wird Ihnen 1 Minute' : 'werden Ihnen ' + PEN[n]/60 + ' Minuten'} von der Uhr abgezogen.`, () => { S.hints[i] = n + 1; S.pen = (S.pen || 0) + PEN[n]; save(); hints(i); tick(); $('#hd').open = true; });
   $('#mb').onclick = () => { if (norm($('#mc').value) === MASTER) { if (!S.skipped.includes(i)) S.skipped.push(i); solve(); } else { $('#mc').value = ''; } };
 }
 
@@ -467,33 +477,33 @@ const PZ = {
 
 const CHECK = {
   order(s){
-    if ((tmp.seq||[]).length < s.items.length) return 'Stell zuerst alle sechs Kartons ins Regal.';
+    if ((tmp.seq||[]).length < s.items.length) return '!Stellen Sie zuerst alle sechs Kartons ins Regal.';
     return tmp.seq.every((k,i) => k === i) ? true : 'Die Reihenfolge stimmt noch nicht. Tippen Sie einen Karton an, um ihn wieder herauszunehmen.';
   },
   number(s){
     const v = parseInt(tmp.num, 10);
-    if (isNaN(v)) return 'Geben Sie eine Zahl ein.';
+    if (isNaN(v)) return '!Geben Sie eine Zahl ein.';
     if (v === 26) return 'Fast! 26 ist die Zahl aller Kerzen. Gefragt sind nur die kleinen roten.';
     return v === s.answer ? true : 'Das Schloss bleibt zu. Zählen Sie die Tage im Kalender noch einmal genau.';
   },
   tf(s){
-    if (tmp.tf.some(v => v === null)) return 'Entscheiden Sie sich bei allen fünf Aussagen.';
+    if (tmp.tf.some(v => v === null)) return '!Entscheiden Sie sich bei allen fünf Aussagen.';
     const ok = tmp.tf.every((v,k) => v === s.items[k].a);
     if (!ok) { document.querySelectorAll('.bulbs i').forEach(b => { b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 180); }); return 'Die Lichterkette flackert kurz – und geht wieder aus. Mindestens eine Aussage ist falsch eingestellt.'; }
     return true;
   },
   match(s){
-    if (tmp.m.some(v => !v)) return 'Wählen Sie bei allen sechs Zeilen eine Antwort.';
+    if (tmp.m.some(v => !v)) return '!Wählen Sie bei allen sechs Zeilen eine Antwort.';
     return tmp.m.every((v,k) => v === s.items[k].a) ? true : 'Die Drehräder klemmen. Mindestens eine Zuordnung passt noch nicht.';
   },
   cipher(s){
     const v = norm(tmp.ans||'');
-    if (!v) return 'Geben Sie das entschlüsselte Wort ein.';
-    if (v === norm(s.cipher)) return 'Das ist noch das verschlüsselte Wort. Übersetzen Sie es mit dem Schieber.';
+    if (!v) return '!Geben Sie das entschlüsselte Wort ein.';
+    if (v === norm(s.cipher)) return '!Das ist noch das verschlüsselte Wort. Übersetzen Sie es mit dem Schieber.';
     return [s.answer, ...s.alt].map(norm).includes(v) ? true : 'Passwort falsch. Prüfen Sie die Verschiebung und jeden Buchstaben.';
   },
   gap(s){
-    if (tmp.g.some(v => !v)) return 'Füllen Sie alle vier Lücken.';
+    if (tmp.g.some(v => !v)) return '!Füllen Sie alle vier Lücken.';
     return tmp.g.every((v,k) => v === s.answer[k]) ? true : 'Die Klappe bleibt zu. Achten Sie auf die Reime.';
   }
 };
@@ -516,13 +526,13 @@ function finale(app){
 }
 
 function done(app){
-  const used = (S.end - S.start) / 1000, hn = Object.values(S.hints).reduce((a,b) => a+b, 0);
-  const txt = `Escape Room „Heiligabend im Kaufhaus“\nName/Team: ${S.name}\nZeit: ${fmt(used)} min · Tipps: ${hn}\n\n` + ST.map((s,i) => [s,i]).filter(([s]) => s.think).map(([s,i]) => `${s.room}: ${s.think}\n→ ${S.notes[i]||''}`).join('\n\n');
+  const used = (S.end - S.start) / 1000 + (S.pen || 0), hn = Object.values(S.hints).reduce((a,b) => a+b, 0);
+  const txt = `Escape Room „Heiligabend im Kaufhaus“\nName/Team: ${S.name}\nZeit: ${fmt(used)} min (davon Strafzeit für Tipps: ${fmt(S.pen||0)}) · Tipps: ${hn}\n\n` + ST.map((s,i) => [s,i]).filter(([s]) => s.think).map(([s,i]) => `${s.room}: ${s.think}\n→ ${S.notes[i]||''}`).join('\n\n');
   app.innerHTML = `${SCENE.replace('GESCHLOSSEN','GEÖFFNET')}
   <h1>Frohe Weihnachten!</h1>
   <p class="lead">Die Tür springt auf, kalte Luft und Glockenläuten. <strong>Sie sind draußen.</strong></p>
   <div class="card"><p style="font-family:var(--f1);font-size:19px;font-weight:700">„Fürchtet euch nicht! Siehe, ich verkündige euch große Freude, die allem Volk widerfahren wird; denn euch ist heute der Heiland geboren, welcher ist Christus, der Herr, in der Stadt Davids.“</p><p class="small">Lukas 2,10–11 (Lutherbibel 1912)</p></div>
-  <div class="facts"><div><b>${fmt(used)}</b><span>Minuten</span></div><div><b>${hn}</b><span>Tipps</span></div><div><b>${used <= TOTAL ? '✓' : '+' + fmt(used-TOTAL)}</b><span>${used <= TOTAL ? 'in der Zeit' : 'über der Zeit'}</span></div></div>
+  <div class="facts"><div><b>${fmt(used)}</b><span>Minuten</span></div><div><b>${hn}</b><span>Tipps (+${Math.round((S.pen||0)/60)} Min.)</span></div><div><b>${used <= TOTAL ? '✓' : '+' + fmt(used-TOTAL)}</b><span>${used <= TOTAL ? 'in der Zeit' : 'über der Zeit'}</span></div></div>
   <div class="card cert"><h3>Ihre Denkpausen</h3><p class="small">Zeigen Sie diesen Bildschirm Ihrer Lehrkraft oder kopieren Sie Ihre Antworten für das Unterrichtsgespräch.</p>
     <p><b>${esc(S.name)}</b>${S.skipped.length ? ` · <span class="small">von der Lehrkraft freigegeben: Station ${S.skipped.map(k=>k+1).join(', ')}</span>` : ''}</p>
     <dl>${ST.map((s,i) => [s,i]).filter(([s]) => s.think).map(([s,i]) => `<dt>${esc(s.room)}</dt><dd>${esc(S.notes[i]||'–')}</dd>`).join('')}</dl>
