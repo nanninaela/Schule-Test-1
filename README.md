@@ -53,3 +53,7 @@ Die Bestwerte pro Szenario werden nur im Browser der jeweiligen Person gespeiche
 ## Neue Szenarien ergänzen
 
 Szenarien stehen im Array `SCENARIOS` in `verkaufsgespraech.html`. Jedes Szenario braucht 8 Schritte in der Reihenfolge der Phasen. Jeder Schritt hat drei Antworten mit `s` = 2, 1 und 0 Punkten. Danach `./build.sh` ausführen.
+
+## Escape Room „Heiligabend im Kaufhaus“ (Ev. Religion)
+
+`escape-room/index.html` ist ein Escape Room fürs Handy zum Thema Weihnachten, ca. 45 Minuten, für Azubis im Einzelhandel (1. Lehrjahr). Sechs Stationen im Kaufhaus: Weihnachtsgeschichte, Wicherns Adventskranz, Luther und das Christkind, Nächstenliebe (Mt 25), die Botschaft der Engel und Luthers „Vom Himmel hoch“. Nach jeder Station gibt es eine Denkpause zum Aufschreiben. Lösungen, Ablauf und Lehrkraft-Code stehen in `escape-room/LEHRKRAFT.md`.

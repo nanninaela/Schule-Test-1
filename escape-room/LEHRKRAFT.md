@@ -1,0 +1,51 @@
+# Escape Room „Heiligabend im Kaufhaus“: Hinweise für die Lehrkraft
+
+**Fach:** Evangelische Religion · **Zielgruppe:** Kaufleute im Einzelhandel / Verkäufer, 1. Ausbildungsjahr (ca. 17–35 Jahre) · **Dauer:** ca. 45 Minuten · **Gerät:** eigenes Handy, Browser, Internet
+
+## Die Geschichte
+
+Die Spielenden sind Azubis im fiktiven „Kaufhaus Morgenstern“. An Heiligabend um 13:59 Uhr fällt hinter ihnen die Lagertür ins Schloss. Über sechs Stationen arbeiten sie sich bis zum Personalausgang vor. An jeder Station gibt es einen goldenen Buchstaben, am Ende ergeben sie das Lösungswort **FREUDE** (Lk 2,10).
+
+## Ablauf (Vorschlag)
+
+| Zeit | Phase |
+|---|---|
+| 5 min | Einstieg: Link verteilen, Einzel- oder Partnerarbeit festlegen |
+| 40 min | Escape Room (6 Stationen à ca. 6 min, dazu das Finale) |
+| Folgestunde | Auswertung der „Denkpausen“ im Unterrichtsgespräch |
+
+Nach jedem Rätsel schreiben die Spielenden eine **Denkpause** (mindestens ein Satz). Am Ende sehen sie alle ihre Antworten und können sie kopieren oder einen Screenshot machen. Diese Antworten sind gut als Grundlage für das Unterrichtsgespräch geeignet.
+
+Der Timer läuft nach 45 Minuten weiter („+mm:ss“), niemand fliegt raus. Der Fortschritt wird nur im Browser des jeweiligen Handys gespeichert. Ein Neuladen der Seite ist also kein Problem.
+
+## Stationen, Inhalte und Lösungen
+
+| # | Ort | Thema | Rätsel | Lösung | Buchstabe |
+|---|---|---|---|---|---|
+| 1 | Lager | Weihnachtsgeschichte (Lk 2,1–20), die Hirten | 6 Kartons in die richtige Reihenfolge bringen | Kaiser → Reise → keine Herberge → Geburt → Engel → Hirten finden das Kind (ergibt HIRTEN) | E |
+| 2 | Deko-Abteilung | J. H. Wichern, Adventskranz, Diakonie | Rote Kerzen für 2026 zählen (29.11.–24.12.) | **22** (26 Tage minus 4 Sonntage) | U |
+| 3 | Spielwaren | Luther, Christkind statt Nikolaus, Heiligenverehrung | 5 Aussagen wahr/falsch | W – F – F – W – F | F |
+| 4 | Kasse 3 | Nächstenliebe (Mt 25,35–40), Brot für die Welt | 6 Satzhälften zuordnen | hungrig → essen · durstig → trinken · Fremder → aufgenommen · nackt → gekleidet · krank → besucht · Gefängnis → zu mir gekommen | R |
+| 5 | Warenauszeichnung | Weise aus dem Morgenland (Mt 2), Engelsgesang (Lk 2,14) | Caesar-Verschlüsselung, Verschiebung = Zahl der Geschenke | Verschiebung 3: **FRIEDE AUF ERDEN** | D |
+| 6 | Pausenraum | Luthers Lied „Vom Himmel hoch“, Evangelium = gute Nachricht | Lückentext erste Strophe | Himmel – her – Mär – viel | E |
+| Finale | Personalausgang | Lk 2,10–11 | Buchstaben ordnen | **FREUDE** | – |
+
+## Tipps und Lehrkraft-Code
+
+- Jede Station hat drei Tipps, der dritte ist die Lösung. Die Zahl der genutzten Tipps steht am Ende.
+- Hängt jemand fest oder klemmt die Technik, gibt man unter „Tipps“ den **Lehrkraft-Code `JOSEF1517`** ein und tippt auf „Station freigeben“. Am Ende wird vermerkt, welche Station freigegeben wurde. Den Code nicht weitersagen.
+
+## Fragen der Denkpausen (für die Auswertung)
+
+1. Die Hirten hatten Nachtschicht. Was wünschst du dir, wenn du kurz vor Heiligabend arbeitest, von Kundschaft oder Vorgesetzten?
+2. Im Laden beginnt Weihnachten im September. Was geht verloren, wenn man auf nichts mehr warten muss?
+3. Was steht für dich an Weihnachten im Mittelpunkt (Luther: Christus statt Gabenbringer, Handel: Umsatz)?
+4. Wo begegnen dir im Laden oder davor Menschen, die Hilfe brauchen? Was könnte man konkret tun?
+5. „Friede auf Erden“ an der Kasse: eine stressige Situation aus dem Weihnachtsgeschäft und was hilft, ruhig zu bleiben.
+6. Evangelium heißt „gute Nachricht“. Welche gute Nachricht würdest du jemandem bringen?
+
+## Hinweise zu den Inhalten
+
+- Bibelzitate nach der Lutherbibel 1912 (gemeinfrei), teils leicht in heutiges Deutsch übertragen.
+- Dass Luther das Christkind „eingeführt“ hat, wird ihm zugeschrieben. Im Spiel ist es deshalb vorsichtig formuliert.
+- Wicherns Kranz hatte je nach Jahr unterschiedlich viele Kerzen. Für das Rätsel gilt die im Spiel genannte Regel (eine Kerze für jeden Tag vom 1. Advent bis einschließlich Heiligabend).

@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escape Room: Heiligabend im Kaufhaus</title>
+<meta name="claude:search" content="Ein Escape Room für das Handy zum Thema Weihnachten: Als Azubi im Kaufhaus ist man an Heiligabend im Lager eingeschlossen und löst sechs Rätsel rund um die Weihnachtsgeschichte, Adventskranz, Christkind, Nächstenliebe und Luthers Weihnachtslied. Nachtgrüne Gestaltung mit Stern, Schnee und Schaufenster. Rätselspiel, Lernspiel, Schulstunde Religion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0c2621;--bg2:#12362f;--line:#24524a;--card:#ffffff;--ink:#13211d;--soft:#55645f;--light:#eef6f2;--dim:#a9c4ba;--red:#d62839;--red2:#a51c2b;--gold:#f4c44f;--ok:#1f8a55;--f1:"Fraunces",Georgia,serif;--f2:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--light);font:17px/1.55 var(--f2);overflow-x:clip}
+body{min-height:100vh;padding-bottom:40px}
+h1,h2,h3{font-family:var(--f1);line-height:1.08;margin:0 0 .4em;font-weight:900}
+h1{font-size:clamp(32px,8vw,50px)}h2{font-size:clamp(26px,6vw,36px)}h3{font-size:20px;font-weight:700}
+p{margin:0 0 .8em}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+header{position:sticky;top:0;z-index:5;background:rgba(12,38,33,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar{max-width:720px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.clock{font:700 22px/1 var(--f2);font-variant-numeric:tabular-nums;color:var(--gold);display:flex;align-items:center;gap:6px}
+.clock.over{color:#ff8a8a}
+.inv{display:flex;gap:5px;margin-inline-start:auto}
+.inv span{width:30px;height:34px;border-radius:6px;display:grid;place-items:center;font:900 18px var(--f1);background:var(--bg2);border:1px dashed var(--line);color:var(--dim)}
+.inv span.got{background:var(--gold);color:#3a2600;border:0}
+.prog{height:4px;background:var(--bg2)}.prog i{display:block;height:100%;background:var(--red);transition:width .5s}
+main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:20px 16px}
+.card{background:var(--card);color:var(--ink);border-radius:16px;padding:20px;margin:0 0 16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.card .small,.small{font-size:14px;color:var(--soft)}
+.dark .small,.room .small{color:var(--dim)}
+.room{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.room svg{flex:none;width:72px;height:72px}
+.room b{display:block;color:var(--gold);font-size:14px;letter-spacing:.02em}
+.story{font-size:17px}
+.story em{color:var(--gold);font-style:normal;font-weight:700}
+.note{border-inline-start:4px solid var(--red);background:#fbeef0;padding:12px 14px;border-radius:0 10px 10px 0;margin:12px 0}
+.note.gold{border-color:#d9a21a;background:#fdf6e1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:700}
+.btn:hover{background:var(--red2)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid #cfd8d4}
+.btn.ghost:hover{background:#f1f5f3}
+.btn.wide{width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.row .btn{flex:1 1 160px}
+input[type=text],input[type=number],textarea,select{width:100%;min-height:48px;padding:10px 12px;border:2px solid #cfd8d4;border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+label{font-weight:700;display:block;margin:10px 0 6px}
+.fb{margin-top:12px;padding:10px 14px;border-radius:10px;font-weight:700}
+.fb.no{background:#fde4e6;color:#8d1422}.fb.yes{background:#dff3e8;color:#145c38}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+/* Rätsel 1 */
+.pool,.seq{display:grid;gap:8px}
+.tile{position:relative;text-align:start;padding:12px 14px 12px 52px;min-height:56px;border-radius:12px;border:2px solid #d9c9a4;background:#f7efdc;color:var(--ink)}
+.tile::before{content:attr(data-l);position:absolute;left:10px;top:50%;translate:0 -50%;width:32px;height:32px;border-radius:6px;background:#8b6b33;color:#fff;display:grid;place-items:center;font:900 17px var(--f1)}
+.seq .tile{background:#fff;border-color:var(--ok)}
+.seq .tile::after{content:"✕";position:absolute;right:12px;top:8px;color:var(--soft);font-size:13px}
+.slot{min-height:56px;border:2px dashed #cfd8d4;border-radius:12px;display:flex;align-items:center;padding:0 14px;color:var(--soft);font-size:14px}
+/* Rätsel 2 */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:12px 0;text-align:center}
+.cal b{font-size:13px;color:var(--soft)}
+.cal span{padding:8px 0;border-radius:8px;background:#eef3f1;font-variant-numeric:tabular-nums;font-size:15px}
+.cal span.m{background:#e3ecf7}
+.cal span.x{background:var(--gold);font-weight:700}
+.cal span.e{background:none}
+.wreath{display:block;margin:6px auto 10px;width:min(240px,70%)}
+/* Rätsel 3 */
+.tf{padding:12px 0;border-bottom:1px solid #e3e9e6}
+.tf p{margin:0 0 8px}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;min-height:44px;border-radius:10px;border:2px solid #cfd8d4;background:#fff;color:var(--ink);font-weight:700}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.bulbs{display:flex;gap:14px;justify-content:center;margin:8px 0 4px}
+.bulbs i{width:22px;height:30px;border-radius:50% 50% 45% 45%;background:#cfd8d4;transition:.3s}
+.bulbs i.on{background:var(--gold);box-shadow:0 0 14px var(--gold)}
+/* Rätsel 4 */
+.pair{padding:10px 0;border-bottom:1px solid #e3e9e6}
+.pair label{margin:0 0 6px;font-weight:400}
+.pair label b{color:var(--red2)}
+/* Rätsel 5 */
+.cipher{font:900 clamp(24px,7vw,36px)/1.2 var(--f1);letter-spacing:.12em;text-align:center;background:var(--ink);color:var(--gold);border-radius:12px;padding:16px 8px;margin:10px 0;word-spacing:.3em}
+.alpha{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:2px;font:700 14px/1.7 var(--f2);text-align:center}
+.alpha span{background:#eef3f1;border-radius:4px}
+.alpha span.t{background:#fde4e6;color:var(--red2)}
+.dec{overflow-x:auto}
+input[type=range]{width:100%;accent-color:var(--red);min-height:44px}
+/* Rätsel 6 */
+.song{font:700 19px/2.3 var(--f1);background:#fdf6e1;border-radius:12px;padding:14px 16px}
+.song select{width:auto;min-height:40px;display:inline-block;font:700 16px var(--f2);padding:4px 8px;vertical-align:middle}
+/* Tipps */
+details.hints{margin-top:6px}
+details.hints summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--soft)}
+.hint{background:#eef3f1;border-radius:10px;padding:10px 14px;margin:8px 0}
+/* Belohnung */
+.reward{text-align:center}
+.big{font:900 64px/1 var(--f1);color:var(--red);display:inline-grid;place-items:center;width:96px;height:110px;background:var(--gold);color:#3a2600;border-radius:14px;margin:6px 0 12px;box-shadow:0 6px 0 #b98a14}
+.letters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.letters span{width:46px;height:54px;border-radius:10px;background:var(--gold);color:#3a2600;display:grid;place-items:center;font:900 28px var(--f1)}
+.scene{display:block;width:100%;height:auto;border-radius:16px;margin-bottom:16px}
+.lead{font-size:18px;color:var(--light)}
+.lead strong{color:var(--gold)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.facts div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.facts b{display:block;font:900 26px var(--f1);color:var(--gold)}
+.facts span{font-size:13px;color:var(--dim)}
+.cert dt{font-weight:700;margin-top:10px}.cert dd{margin:2px 0 0;color:var(--soft)}
+.overlay{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px}
+.overlay .card{max-width:420px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#snow{display:none}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<header>
+  <div class="bar">
+    <div class="clock" id="clock" aria-label="Restzeit">⏱ <span id="time">45:00</span></div>
+    <div class="inv" id="inv" aria-label="Gefundene Buchstaben"></div>
+  </div>
+  <div class="prog"><i id="prog" style="width:0"></i></div>
+</header>
+<main id="app" aria-live="polite"><p>Der Escape Room wird geladen …</p></main>
+<div class="overlay" id="dlg" hidden><div class="card"><p id="dlgText"></p><div class="row"><button class="btn ghost" id="dlgNo">Abbrechen</button><button class="btn" id="dlgYes">Ja</button></div></div></div>
+
+<script>
+{
+const KEY = 'escape-weihnacht-v1';
+const TOTAL = 45 * 60;
+const MASTER = 'JOSEF1517';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s).toUpperCase().replace(/Ä/g,'AE').replace(/Ö/g,'OE').replace(/Ü/g,'UE').replace(/ß/g,'SS').replace(/[^A-Z0-9]/g,'');
+
+/* ---------- Icons ---------- */
+const ICON = {
+  box: `<svg viewBox="0 0 72 72"><rect x="8" y="30" width="34" height="30" rx="3" fill="#b8894a"/><rect x="8" y="30" width="34" height="7" fill="#9a6e35"/><rect x="30" y="16" width="34" height="44" rx="3" fill="#c99a58"/><rect x="30" y="16" width="34" height="8" fill="#a77a3c"/><path d="M47 16v8" stroke="#7a5524" stroke-width="3"/><circle cx="47" cy="42" r="7" fill="#d62839"/><path d="M47 35v14M40 42h14" stroke="#f4c44f" stroke-width="2"/></svg>`,
+  wreath: `<svg viewBox="0 0 72 72"><ellipse cx="36" cy="50" rx="28" ry="11" fill="none" stroke="#2f7a4f" stroke-width="9"/><g fill="#d62839"><rect x="13" y="30" width="7" height="18" rx="2"/><rect x="52" y="30" width="7" height="18" rx="2"/></g><g fill="#fff"><rect x="26" y="34" width="7" height="20" rx="2"/><rect x="40" y="34" width="7" height="20" rx="2"/></g><g fill="#f4c44f"><path d="M16.5 22c3 4 3 6 0 8-3-2-3-4 0-8z"/><path d="M29.5 26c3 4 3 6 0 8-3-2-3-4 0-8z"/><path d="M43.5 26c3 4 3 6 0 8-3-2-3-4 0-8z"/><path d="M55.5 22c3 4 3 6 0 8-3-2-3-4 0-8z"/></g></svg>`,
+  gift: `<svg viewBox="0 0 72 72"><rect x="12" y="30" width="48" height="32" rx="3" fill="#d62839"/><rect x="8" y="22" width="56" height="12" rx="3" fill="#e5485a"/><rect x="32" y="22" width="8" height="40" fill="#f4c44f"/><path d="M36 22c-8-12-20-6-12 0M36 22c8-12 20-6 12 0" fill="none" stroke="#f4c44f" stroke-width="4"/><path d="M60 8l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z" fill="#f4c44f"/></svg>`,
+  donate: `<svg viewBox="0 0 72 72"><rect x="14" y="26" width="44" height="38" rx="4" fill="#2f7a4f"/><rect x="26" y="26" width="20" height="5" rx="2" fill="#0c2621"/><path d="M36 54c-9-6-12-10-12-14a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 4-3 8-12 14z" fill="#fff"/><circle cx="36" cy="14" r="8" fill="#f4c44f"/><path d="M33 14h6" stroke="#b98a14" stroke-width="2"/></svg>`,
+  tag: `<svg viewBox="0 0 72 72"><path d="M10 34 34 10h24v24L34 58z" fill="#f4c44f"/><circle cx="48" cy="20" r="4" fill="#0c2621"/><path d="M22 38l6 6M28 32l10 10" stroke="#8b6b33" stroke-width="3"/><path d="M50 50l8 8M58 48l4 10M46 58l10 4" stroke="#d62839" stroke-width="3" stroke-linecap="round"/></svg>`,
+  radio: `<svg viewBox="0 0 72 72"><rect x="8" y="24" width="56" height="38" rx="6" fill="#d62839"/><circle cx="26" cy="43" r="11" fill="#0c2621"/><circle cx="26" cy="43" r="5" fill="#a51c2b"/><rect x="42" y="34" width="16" height="6" rx="2" fill="#fff"/><rect x="42" y="45" width="16" height="4" rx="2" fill="#fbd3d8"/><path d="M20 24 46 8" stroke="#ccc" stroke-width="3"/><path d="M52 6c3 3 3 7 0 10M57 3c5 5 5 11 0 16" fill="none" stroke="#f4c44f" stroke-width="2"/></svg>`,
+  door: `<svg viewBox="0 0 72 72"><rect x="16" y="6" width="40" height="62" rx="3" fill="#8b6b33"/><rect x="22" y="12" width="28" height="22" rx="2" fill="#a37f44"/><rect x="22" y="38" width="28" height="24" rx="2" fill="#a37f44"/><rect x="42" y="34" width="12" height="14" rx="2" fill="#0c2621"/><g fill="#f4c44f"><circle cx="45" cy="38" r="1.3"/><circle cx="48" cy="38" r="1.3"/><circle cx="51" cy="38" r="1.3"/><circle cx="45" cy="42" r="1.3"/><circle cx="48" cy="42" r="1.3"/><circle cx="51" cy="42" r="1.3"/></g><circle cx="48" cy="45.5" r="1.3" fill="#d62839"/></svg>`
+};
+
+/* ---------- Stationen ---------- */
+const ST = [
+{
+  icon:'box', room:'Station 1 · Lager', title:'Die umgefallenen Kartons', letter:'E',
+  story:`Du willst gerade die letzte Rolle Geschenkpapier holen, da knallt hinter dir die Lagertür zu. Draußen hörst du noch, wie Frau Engel, die Filialleiterin, den Laden abschließt. <em>Heiligabend, 13:59 Uhr.</em> Das Tastenfeld an der Tür piept: „Code erforderlich.“<br><br>Auf dem Boden liegen sechs Kartons, die beim Zuschlagen aus dem Regal gefallen sind. Hausmeister Josef hat sie beschriftet. Ein Zettel klebt daran:`,
+  note:`„Für die Krippen-Deko im Schaufenster. Bitte in der richtigen Reihenfolge der Weihnachtsgeschichte (Lukas 2) ins Regal stellen! – Josef“`,
+  task:'Tippe die Kartons in der Reihenfolge an, in der die Weihnachtsgeschichte erzählt wird. Ein Tipp auf einen einsortierten Karton nimmt ihn wieder heraus.',
+  type:'order',
+  items:[
+    {l:'H',t:'Kaiser Augustus befiehlt: Alle Menschen im Reich sollen sich in Steuerlisten eintragen lassen.'},
+    {l:'I',t:'Josef zieht mit der schwangeren Maria von Nazareth nach Bethlehem.'},
+    {l:'R',t:'In der Herberge ist kein Platz für die beiden.'},
+    {l:'T',t:'Maria bringt ihren Sohn zur Welt und legt ihn in eine Futterkrippe.'},
+    {l:'E',t:'Ein Engel erscheint Hirten, die nachts auf dem Feld ihre Herde bewachen.'},
+    {l:'N',t:'Die Hirten finden das Kind und erzählen allen, was sie gehört haben.'}
+  ],
+  shuffle:[3,4,0,5,2,1],
+  hints:[
+    'Die Geschichte steht im Lukasevangelium, Kapitel 2. Sie beginnt nicht in Bethlehem, sondern mit einem Befehl aus Rom.',
+    'Am Anfang steht der Kaiser, am Ende erzählen die Hirten weiter. Die Buchstaben auf den Kartons ergeben in der richtigen Reihenfolge ein Wort.',
+    'Lösung: Kaiser → Reise nach Bethlehem → keine Herberge → Geburt → Engel bei den Hirten → Hirten finden das Kind (HIRTEN).'
+  ],
+  done:`Die Buchstaben auf den Kartons ergeben <b>HIRTEN</b>. Unter dem letzten Karton klebt ein goldener Buchstabe.`,
+  know:`<b>Gut zu wissen:</b> Hirten hatten zur Zeit Jesu wenig Ansehen. Sie arbeiteten nachts, draußen, für wenig Geld. Ausgerechnet sie hören die Botschaft der Engel als Erste – nicht der Kaiser und nicht die Mächtigen in Jerusalem.`,
+  think:'Die Hirten hatten Nachtschicht, als die gute Nachricht kam. Auch im Einzelhandel arbeiten viele bis kurz vor der Bescherung. Was würdest du dir an so einem Tag von Kundschaft oder Vorgesetzten wünschen?'
+},
+{
+  icon:'wreath', room:'Station 2 · Deko-Abteilung', title:'Wicherns Adventskranz', letter:'U',
+  story:`Der Lagerraum hat eine zweite Tür zur Deko-Abteilung. Sie ist nur angelehnt. Mitten im Gang steht ein riesiges Holzrad – halb fertig, ohne Kerzen. Daneben eine Infotafel und ein Zahlenschloss an der Kerzenkiste.`,
+  note:`<b>Johann Hinrich Wichern</b> (1808–1881) war evangelischer Theologe in Hamburg. Im „Rauhen Haus“ nahm er Kinder und Jugendliche aus armen Familien auf. Weil sie im Advent ständig fragten: „Wann ist endlich Weihnachten?“, baute er 1839 aus einem alten Wagenrad einen Kranz mit Kerzen. Jeden Tag wurde eine Kerze mehr angezündet. So wurde aus seiner Idee unser Adventskranz.`,
+  task:'Wir bauen Wicherns Kranz für dieses Jahr nach: Für jeden Tag vom 1. Advent bis einschließlich Heiligabend gibt es eine Kerze. Sonntage bekommen eine große weiße Kerze, alle anderen Tage eine kleine rote. <b>Wie viele kleine rote Kerzen brauchst du?</b>',
+  type:'number', answer:22,
+  hints:[
+    'Der 1. Advent 2026 ist der 29. November. Zähle alle Tage bis zum 24. Dezember im Kalender.',
+    'Es sind insgesamt 26 Tage. Wie viele davon sind Sonntage?',
+    'Lösung: 26 Tage minus 4 Sonntage (29.11., 6.12., 13.12., 20.12.) = 22 rote Kerzen.'
+  ],
+  done:`Das Zahlenschloss springt auf. In der Kerzenkiste liegt zwischen 22 roten und 4 weißen Kerzen ein goldener Buchstabe.`,
+  know:`<b>Gut zu wissen:</b> Wichern gründete auch die „Innere Mission“, aus der die heutige Diakonie hervorging – das soziale Hilfswerk der evangelischen Kirche mit Hunderttausenden Beschäftigten.`,
+  think:'Wichern wollte den Kindern helfen, das Warten auszuhalten. Im Laden steht der Lebkuchen schon im September im Regal. Was geht verloren, wenn man auf nichts mehr warten muss – und was wartest du in diesem Jahr ab?'
+},
+{
+  icon:'gift', room:'Station 3 · Spielwaren', title:'Wer bringt die Geschenke?', letter:'F',
+  story:`Weiter geht es in die Spielwarenabteilung. Über dem Durchgang zur Rolltreppe hängt eine Lichterkette mit fünf Birnen. Alle sind aus. Am Sicherungskasten klebt ein Rätselblatt.`,
+  note:`Früher bekamen Kinder ihre Geschenke am Nikolaustag, dem 6. Dezember. <b>Martin Luther</b> lehnte die Verehrung von Heiligen ab: Nicht Heilige, sondern Christus allein sollte im Mittelpunkt stehen. Ihm wird zugeschrieben, dass er das Schenken auf Weihnachten verlegte – die Gaben brachte nun der „Heilige Christ“. Daraus wurde das <b>Christkind</b>. Später übernahmen auch katholische Gegenden das Christkind, während sich im Norden oft der Weihnachtsmann durchsetzte.`,
+  task:'Stelle bei jeder Aussage „Wahr“ oder „Falsch“ ein. Nur wenn alle fünf stimmen, leuchtet die Kette.',
+  type:'tf',
+  items:[
+    {t:'Luther wollte, dass Kinder ihre Geschenke vom „Heiligen Christ“ bekommen und nicht vom heiligen Nikolaus.',a:true},
+    {t:'Der Weihnachtsmann ist eine ältere Figur als das Christkind.',a:false},
+    {t:'In der Bibel steht, dass Jesus am 24. Dezember geboren wurde.',a:false},
+    {t:'An Weihnachten feiern Christinnen und Christen die Geburt Jesu, an Ostern seine Auferstehung.',a:true},
+    {t:'Evangelische Christen beten zu Heiligen wie dem Nikolaus, damit diese bei Gott ein gutes Wort für sie einlegen.',a:false}
+  ],
+  hints:[
+    'Lies die Infotafel genau: Das Christkind gibt es seit der Reformationszeit, also seit dem 16. Jahrhundert.',
+    'Die Bibel nennt kein Datum für die Geburt Jesu. Und in der evangelischen Kirche betet man direkt zu Gott, nicht zu Heiligen.',
+    'Lösung: Wahr – Falsch – Falsch – Wahr – Falsch.'
+  ],
+  done:`Die Lichterkette leuchtet, die Sicherung klickt, die Rolltreppe springt an. Auf der obersten Stufe liegt ein goldener Buchstabe.`,
+  know:`<b>Gut zu wissen:</b> Der 25. Dezember als Geburtsfest Jesu ist erst seit dem 4. Jahrhundert belegt. Der Weihnachtsmann entwickelte sich im 19. Jahrhundert, unter anderem aus Nikolaus-Bräuchen, und wurde später durch Werbung weltbekannt.`,
+  think:'Luther wollte, dass an Weihnachten nicht der Gabenbringer, sondern Christus im Mittelpunkt steht. Im Handel ist Weihnachten die umsatzstärkste Zeit des Jahres. Was steht für dich an Weihnachten im Mittelpunkt?'
+},
+{
+  icon:'donate', room:'Station 4 · Kasse 3', title:'Die Spendenbox', letter:'R',
+  story:`Oben an Kasse 3 steht die Spendenbox, die ihr jedes Jahr im Advent aufstellt. Sie ist mit einem Schloss gesichert, das sechs Drehräder hat. Auf der Box klebt ein Spruch aus dem Matthäusevangelium – aber die Hälften sind durcheinandergeraten.`,
+  note:`Jesus erzählt vom Weltgericht (Matthäus 25): Am Ende fragen die Menschen erstaunt, wann sie ihm denn geholfen hätten. Und er antwortet: <b>„Was ihr getan habt einem von diesen meinen geringsten Brüdern, das habt ihr mir getan.“</b> (Mt 25,40)`,
+  task:'Ordne jeder Not die passende Hilfe aus dem Bibeltext zu.',
+  type:'match',
+  items:[
+    {q:'Ich bin hungrig gewesen,',a:'und ihr habt mir zu essen gegeben.'},
+    {q:'Ich bin durstig gewesen,',a:'und ihr habt mir zu trinken gegeben.'},
+    {q:'Ich bin ein Fremder gewesen,',a:'und ihr habt mich aufgenommen.'},
+    {q:'Ich bin nackt gewesen,',a:'und ihr habt mich gekleidet.'},
+    {q:'Ich bin krank gewesen,',a:'und ihr habt mich besucht.'},
+    {q:'Ich bin im Gefängnis gewesen,',a:'und ihr seid zu mir gekommen.'}
+  ],
+  hints:[
+    'Die meisten Paare ergeben sich aus dem Sinn: Was braucht jemand, der hungrig, durstig oder ohne Kleidung ist?',
+    'Schwierig sind die letzten zwei: Kranke werden „besucht“. Zu Gefangenen „kommt“ man.',
+    'Lösung: hungrig → essen · durstig → trinken · Fremder → aufgenommen · nackt → gekleidet · krank → besucht · Gefängnis → zu mir gekommen.'
+  ],
+  done:`Die Drehräder rasten ein, die Box öffnet sich. Zwischen Münzen und Scheinen liegt ein goldener Buchstabe. Den Rest lässt du natürlich drin.`,
+  know:`<b>Gut zu wissen:</b> 1959 riefen die evangelischen Kirchen in Deutschland im Advent zur ersten Spendenaktion von <b>„Brot für die Welt“</b> auf. Bis heute ist die Kollekte an Heiligabend in vielen evangelischen Gottesdiensten für dieses Hilfswerk bestimmt.`,
+  think:'Wo begegnen dir im Laden oder direkt davor Menschen, die Hilfe brauchen? Was könnte man – ganz konkret – im Arbeitsalltag tun?'
+},
+{
+  icon:'tag', room:'Station 5 · Warenauszeichnung', title:'Die Botschaft im Preisauszeichner', letter:'D',
+  story:`Im Büro der Warenauszeichnung hat jemand mit dem Preisauszeichner eine seltsame Etikettenreihe gedruckt. Der Computer daneben ist gesperrt. Auf dem Bildschirm: „Passwort = entschlüsselte Botschaft“.`,
+  note:`Auf einem Post-it steht: „Jeder Buchstabe ist im Alphabet ein paar Stellen nach hinten gerutscht. Wie viele Stellen? So viele, wie die Weisen aus dem Morgenland Geschenke mitbrachten (Matthäus 2,11).“`,
+  cipher:'IULHGH DXI HUGHQ',
+  task:'Stelle mit dem Schieber die Verschiebung ein und entschlüssele die Botschaft: Suche jeden Buchstaben in der <span style="color:var(--red2);font-weight:700">roten</span> Zeile und lies darüber den echten Buchstaben ab. Gib dann die Botschaft ein.',
+  type:'cipher', answer:'FRIEDE AUF ERDEN', alt:['FRIEDEAUFERDEN'],
+  hints:[
+    'Die Weisen brachten Gold, Weihrauch und Myrrhe mit.',
+    'Die Verschiebung ist 3. Aus D wird A, aus E wird B, aus I wird F …',
+    'Lösung: FRIEDE AUF ERDEN (aus dem Lobgesang der Engel, Lukas 2,14).'
+  ],
+  done:`Der Computer entsperrt sich. Auf dem Bildschirm erscheint ein goldener Buchstabe und die Meldung: „Tür Pausenraum geöffnet“.`,
+  know:`<b>Gut zu wissen:</b> Die Bibel sagt gar nicht, wie viele Weise es waren – und auch nicht, dass sie Könige waren. Die Zahl drei hat man aus den drei Geschenken geschlossen. „Friede auf Erden“ singen die Engel in Lukas 2,14: „Ehre sei Gott in der Höhe und Friede auf Erden und den Menschen ein Wohlgefallen.“`,
+  think:'„Friede auf Erden“ – und an der Kasse? Beschreibe eine stressige Situation aus dem Weihnachtsgeschäft. Was hilft dir, freundlich und ruhig zu bleiben?'
+},
+{
+  icon:'radio', room:'Station 6 · Pausenraum', title:'Luthers Lied im Radio', letter:'E',
+  story:`Im Pausenraum läuft das alte Radio. Es rauscht, nur einzelne Wörter eines Weihnachtslieds sind zu hören. Neben dem Radio hängt der Schlüssel zum Personalausgang – in einem Kästchen, dessen Klappe sich nur öffnet, wenn man den Liedtext korrekt einträgt.`,
+  note:`Das Lied <b>„Vom Himmel hoch, da komm ich her“</b> schrieb Martin Luther um 1535 für die Weihnachtsfeier mit seinen eigenen Kindern. In der ersten Strophe spricht der Engel.`,
+  task:'Vervollständige die erste Strophe. Achte auf die Reime!',
+  type:'gap',
+  parts:['Vom ',0,' hoch, da komm ich ',1,',<br>ich bring euch gute neue ',2,';<br>der guten Mär bring ich so ',3,',<br>davon ich singn und sagen will.'],
+  gaps:[['Himmel','Berge','Dache','Turme'],['her','fern','schwer','raus'],['Ware','Lehr','Mär','Speer'],['gern','viel','sehr','schnell']],
+  answer:['Himmel','her','Mär','viel'],
+  hints:[
+    'Der Engel kommt von oben. Und die Zeilen reimen sich paarweise: her – …, viel – will.',
+    'Das Wort in der dritten Lücke kommt in der nächsten Zeile noch einmal vor.',
+    'Lösung: Himmel – her – Mär – viel.'
+  ],
+  done:`Die Klappe springt auf. Am Schlüsselbund hängt ein goldener Buchstabe – und der Schlüssel zum Flur mit dem Personalausgang.`,
+  know:`<b>Gut zu wissen:</b> „Mär“ ist ein altes Wort für Nachricht oder Kunde. Die „gute neue Mär“ ist also die gute Nachricht – auf Griechisch <b>Evangelium</b>. Davon hat die evangelische Kirche ihren Namen.`,
+  think:'Evangelium heißt „gute Nachricht“. Welche gute Nachricht würdest du an Weihnachten gern jemandem überbringen – und wem?'
+}
+];
+
+/* ---------- Zustand ---------- */
+const fresh = () => ({name:'', start:0, end:0, st:0, phase:'intro', hints:{}, notes:{}, skipped:[]});
+let S = fresh();
+try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && typeof v.st === 'number') S = Object.assign(fresh(), v); } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
+let tmp = {};
+
+/* ---------- Kopfzeile ---------- */
+const fmt = s => { s = Math.max(0, Math.round(s)); return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); };
+function tick(){
+  const clock = $('#clock'), t = $('#time');
+  if (!S.start) { t.textContent = '45:00'; clock.classList.remove('over'); return; }
+  const used = ((S.end || Date.now()) - S.start) / 1000, left = TOTAL - used;
+  t.textContent = left >= 0 ? fmt(left) : '+' + fmt(-left);
+  clock.classList.toggle('over', left < 0);
+}
+function head(){
+  const got = S.phase === 'intro' ? 0 : (S.phase === 'final' || S.phase === 'done') ? ST.length : S.st + (S.phase === 'reward' ? 1 : 0);
+  $('#inv').innerHTML = ST.map((s,i) => `<span class="${i < got ? 'got' : ''}">${i < got ? s.letter : '?'}</span>`).join('');
+  const steps = ST.length + 1, done = S.phase === 'done' ? steps : (S.phase === 'final' ? ST.length : got);
+  $('#prog').style.width = (done / steps * 100) + '%';
+  tick();
+}
+setInterval(tick, 1000);
+
+/* ---------- Dialog ---------- */
+function ask(text, yes){
+  $('#dlgText').textContent = text; $('#dlg').hidden = false; $('#dlgYes').focus();
+  $('#dlgYes').onclick = () => { $('#dlg').hidden = true; yes(); };
+  $('#dlgNo').onclick = () => { $('#dlg').hidden = true; };
+}
+
+/* ---------- Bildschirme ---------- */
+const SCENE = `<svg class="scene" viewBox="0 0 640 380" role="img" aria-label="Das Kaufhaus Morgenstern bei Nacht, das Schaufenster leuchtet, über dem Dach steht ein Stern">
+<rect width="640" height="380" fill="#0f3029"/>
+<g fill="#fff" opacity=".7"><circle cx="40" cy="40" r="1.5"/><circle cx="120" cy="80" r="1"/><circle cx="210" cy="30" r="1.5"/><circle cx="540" cy="50" r="1.2"/><circle cx="600" cy="110" r="1.5"/><circle cx="470" cy="20" r="1"/><circle cx="90" cy="140" r="1"/></g>
+<path d="M500 52l7 17 18 2-14 11 4 18-15-9-15 9 4-18-14-11 18-2z" fill="#f4c44f"/><path d="M507 100 470 250" stroke="#f4c44f" stroke-width="2" opacity=".35"/>
+<rect x="70" y="120" width="420" height="230" fill="#e9e3d6"/><rect x="70" y="112" width="420" height="16" fill="#d62839"/>
+<rect x="110" y="135" width="340" height="40" rx="4" fill="#13211d"/><text x="280" y="162" fill="#f4c44f" font-family="Georgia,serif" font-size="22" font-weight="700" text-anchor="middle">Kaufhaus Morgenstern</text>
+<rect x="95" y="195" width="190" height="130" fill="#f8d98a"/><rect x="95" y="195" width="190" height="130" fill="none" stroke="#8b6b33" stroke-width="6"/>
+<path d="M190 210l-40 60h80z" fill="#2f7a4f"/><path d="M190 230l-50 70h100z" fill="#2a6d46"/><rect x="183" y="300" width="14" height="18" fill="#8b6b33"/><circle cx="175" cy="255" r="5" fill="#d62839"/><circle cx="205" cy="280" r="5" fill="#d62839"/><circle cx="190" cy="240" r="4" fill="#fff"/><path d="M190 203l3 6 7 1-5 4 1 7-6-3-6 3 1-7-5-4 7-1z" fill="#d62839"/>
+<rect x="120" y="300" width="30" height="22" fill="#d62839"/><rect x="232" y="304" width="34" height="18" fill="#2a6d46"/><rect x="246" y="304" width="5" height="18" fill="#f4c44f"/>
+<rect x="320" y="200" width="130" height="150" fill="#5a3d1c"/><rect x="330" y="210" width="110" height="140" fill="#6d4b25"/><rect x="412" y="262" width="20" height="28" rx="3" fill="#13211d"/><g fill="#f4c44f"><circle cx="418" cy="270" r="2"/><circle cx="426" cy="270" r="2"/><circle cx="418" cy="278" r="2"/><circle cx="426" cy="278" r="2"/></g><circle cx="422" cy="285" r="2" fill="#d62839"/>
+<text x="385" y="240" fill="#f4c44f" font-family="Arial,sans-serif" font-size="13" font-weight="700" text-anchor="middle">GESCHLOSSEN</text>
+<path d="M0 350q160-20 320 0t320 0v30H0z" fill="#fff"/><path d="M60 120q220-18 440 0" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M535 350V240l-25 40h15l-25 40h18l-22 30z" fill="#1d5a40"/><path d="M570 350V210l-30 50h18l-30 50h20l-26 40z" fill="#246b4c"/>
+</svg>`;
+
+function render(){
+  head();
+  const app = $('#app');
+  if (S.phase === 'intro') return intro(app);
+  if (S.phase === 'final') return finale(app);
+  if (S.phase === 'done') return done(app);
+  return station(app);
+}
+
+function intro(app){
+  app.innerHTML = `${SCENE}
+  <h1>Heiligabend im Kaufhaus</h1>
+  <p class="lead">Du bist Azubi im <strong>Kaufhaus Morgenstern</strong>. Es ist der 24. Dezember, kurz vor 14 Uhr – Ladenschluss. Noch schnell ins Lager … und dann fällt die Tür ins Schloss.</p>
+  <div class="facts"><div><b>45</b><span>Minuten</span></div><div><b>6</b><span>Stationen</span></div><div><b>1</b><span>Lösungswort</span></div></div>
+  <div class="card">
+    <h3>So funktioniert's</h3>
+    <p>An jeder Station löst du ein Rätsel und findest einen <b>goldenen Buchstaben</b>. Am Ende ergeben die Buchstaben das Wort, mit dem du die Ausgangstür öffnest. Nach jedem Rätsel schreibst du kurz deine Gedanken auf – die braucht ihr später im Unterricht.</p>
+    <p class="small">Wenn du feststeckst, gibt es pro Station drei Tipps. Dein Fortschritt wird auf diesem Handy gespeichert.</p>
+    <label for="nm">Dein Name oder Teamname</label>
+    <input id="nm" type="text" maxlength="40" autocomplete="off" value="${esc(S.name)}" placeholder="z. B. Lea & Tim">
+    <div class="fb no" id="fb" hidden></div>
+    <div class="row"><button class="btn wide" id="go">Escape Room starten</button></div>
+  </div>`;
+  $('#go').onclick = () => {
+    const n = $('#nm').value.trim();
+    if (!n) { const f = $('#fb'); f.hidden = false; f.textContent = 'Bitte gib zuerst deinen Namen oder Teamnamen ein.'; return; }
+    S.name = n; S.start = Date.now(); S.phase = 'puzzle'; S.st = 0; save(); tmp = {}; render(); scrollTo(0,0);
+  };
+}
+
+function station(app){
+  const s = ST[S.st], i = S.st;
+  const top = `<div class="room">${ICON[s.icon]}<div><b>${s.room}</b><h2>${s.title}</h2></div></div>`;
+  if (S.phase === 'reward') {
+    const note = S.notes[i] || '';
+    app.innerHTML = `${top}
+    <div class="card reward"><p>${s.done}</p><div class="big">${s.letter}</div><p class="small">Der Buchstabe ist jetzt oben in deiner Leiste.</p></div>
+    <div class="card"><p>${s.know}</p></div>
+    <div class="card"><h3>Denkpause</h3><p>${s.think}</p>
+      <label for="th">Deine Gedanken (mindestens ein Satz)</label>
+      <textarea id="th" maxlength="800">${esc(note)}</textarea>
+      <div class="fb no" id="fb" hidden></div>
+      <div class="row"><button class="btn wide" id="next">${i < ST.length-1 ? 'Weiter zur nächsten Station' : 'Zur Ausgangstür'}</button></div>
+    </div>`;
+    $('#th').oninput = e => { S.notes[i] = e.target.value; save(); };
+    $('#next').onclick = () => {
+      const v = $('#th').value.trim();
+      if (v.length < 15) { const f = $('#fb'); f.hidden = false; f.textContent = 'Schreib bitte noch etwas mehr – ein ganzer Satz reicht.'; return; }
+      S.notes[i] = v;
+      if (i < ST.length - 1) { S.st++; S.phase = 'puzzle'; } else { S.phase = 'final'; }
+      save(); tmp = {}; render(); scrollTo(0,0);
+    };
+    return;
+  }
+  app.innerHTML = `${top}
+    <div class="story"><p>${s.story}</p></div>
+    <div class="card"><div class="note ${s.type==='number'||s.type==='tf'||s.type==='gap'?'gold':''}">${s.note}</div>
+      <p>${s.task}</p><div id="pz"></div>
+      <div class="fb" id="fb" hidden></div>
+      <div class="row"><button class="btn wide" id="chk">Prüfen</button></div>
+      <details class="hints" id="hd"><summary>Tipps (${(S.hints[i]||0)} von 3 genutzt)</summary><div id="hl"></div></details>
+    </div>`;
+  PZ[s.type](s, $('#pz'));
+  hints(i);
+  $('#chk').onclick = () => {
+    const ok = CHECK[s.type](s);
+    const f = $('#fb');
+    f.hidden = false;
+    if (ok === true) { solve(); return; }
+    f.className = 'fb no'; f.textContent = ok || 'Das stimmt noch nicht. Versuch es noch einmal oder hol dir einen Tipp.';
+    const c = f.closest('.card'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
+  };
+}
+
+function solve(){ S.phase = 'reward'; save(); render(); scrollTo(0,0); }
+
+function hints(i){
+  const s = ST[i], n = S.hints[i] || 0, box = $('#hl');
+  box.innerHTML = s.hints.slice(0,n).map((h,k) => `<div class="hint"><b>Tipp ${k+1}:</b> ${esc(h)}</div>`).join('') +
+    (n < 3 ? `<button class="btn ghost" id="hb">${n === 2 ? 'Lösung anzeigen' : 'Tipp ' + (n+1) + ' anzeigen'}</button>` : '') +
+    `<p class="small" style="margin-top:12px"><label for="mc" style="display:inline;font-weight:400">Lehrkraft-Code:</label> <input id="mc" type="text" style="width:150px;min-height:40px;display:inline-block" autocomplete="off"> <button class="btn ghost" id="mb" style="min-height:40px;padding:6px 14px">Station freigeben</button></p>`;
+  $('#hd').querySelector('summary').textContent = `Tipps (${n} von 3 genutzt)`;
+  const hb = $('#hb');
+  if (hb) hb.onclick = () => ask(n === 2 ? 'Willst du dir wirklich die Lösung anzeigen lassen?' : 'Tipp ' + (n+1) + ' anzeigen? Genutzte Tipps werden am Ende angezeigt.', () => { S.hints[i] = n + 1; save(); hints(i); $('#hd').open = true; });
+  $('#mb').onclick = () => { if (norm($('#mc').value) === MASTER) { if (!S.skipped.includes(i)) S.skipped.push(i); solve(); } else { $('#mc').value = ''; } };
+}
+
+/* ---------- Rätseltypen ---------- */
+const PZ = {
+  order(s, el){
+    tmp.seq = tmp.seq || [];
+    const draw = () => {
+      const pool = s.shuffle.filter(k => !tmp.seq.includes(k));
+      el.innerHTML = `<h3 style="margin-top:12px">Regal</h3><div class="seq">${tmp.seq.map(k => `<button class="tile" data-l="${s.items[k].l}" data-k="${k}" aria-label="Herausnehmen: ${esc(s.items[k].t)}">${esc(s.items[k].t)}</button>`).join('')}${pool.length ? `<div class="slot">Platz ${tmp.seq.length+1} von ${s.items.length}</div>` : ''}</div>
+        ${pool.length ? `<h3 style="margin-top:16px">Kartons auf dem Boden</h3><div class="pool">${pool.map(k => `<button class="tile" data-l="${s.items[k].l}" data-p="${k}">${esc(s.items[k].t)}</button>`).join('')}</div>` : ''}`;
+      el.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { tmp.seq.push(+b.dataset.p); draw(); });
+      el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { tmp.seq = tmp.seq.filter(k => k !== +b.dataset.k); draw(); });
+    };
+    draw();
+  },
+  number(s, el){
+    const days = [];
+    for (let d = new Date(2026,10,29); d <= new Date(2026,11,24); d.setDate(d.getDate()+1)) days.push(new Date(d));
+    const lead = (days[0].getDay() + 6) % 7;
+    el.innerHTML = `<svg class="wreath" viewBox="0 0 240 110" aria-hidden="true"><ellipse cx="120" cy="70" rx="100" ry="30" fill="none" stroke="#8b6b33" stroke-width="10"/><ellipse cx="120" cy="70" rx="100" ry="30" fill="none" stroke="#2f7a4f" stroke-width="6" stroke-dasharray="4 6"/>${[0,1,2,3].map(k=>{const a=Math.PI*(.15+k*.233);return `<rect x="${120-100*Math.cos(a)-6}" y="${70-30*Math.sin(a)-34}" width="12" height="34" rx="2" fill="#fff" stroke="#ccc"/>`}).join('')}</svg>
+    <div class="cal"><b>Mo</b><b>Di</b><b>Mi</b><b>Do</b><b>Fr</b><b>Sa</b><b>So</b>${'<span class="e"></span>'.repeat(lead)}${days.map(d => `<span class="${d.getMonth()===10?'m':''} ${d.getDate()===24&&d.getMonth()===11?'x':''}">${d.getDate()}</span>`).join('')}</div>
+    <p class="small">Blau: November · Gold: Heiligabend</p>
+    <label for="num">Anzahl der kleinen roten Kerzen</label><input id="num" type="number" inputmode="numeric" min="0" max="99" value="${tmp.num ?? ''}">`;
+    $('#num').oninput = e => tmp.num = e.target.value;
+  },
+  tf(s, el){
+    tmp.tf = tmp.tf || s.items.map(() => null);
+    const draw = () => {
+      el.innerHTML = `<div class="bulbs" aria-hidden="true">${s.items.map(() => '<i></i>').join('')}</div>` + s.items.map((it,k) => `<div class="tf"><p><b>${k+1}.</b> ${esc(it.t)}</p><div class="seg" role="group" aria-label="Aussage ${k+1}"><button data-k="${k}" data-v="1" aria-pressed="${tmp.tf[k]===true}">Wahr</button><button data-k="${k}" data-v="0" aria-pressed="${tmp.tf[k]===false}">Falsch</button></div></div>`).join('');
+      el.querySelectorAll('.seg button').forEach(b => b.onclick = () => { tmp.tf[+b.dataset.k] = b.dataset.v === '1'; draw(); });
+    };
+    draw();
+  },
+  match(s, el){
+    tmp.m = tmp.m || s.items.map(() => '');
+    const opts = [3,0,5,1,4,2].map(k => s.items[k].a);
+    el.innerHTML = s.items.map((it,k) => `<div class="pair"><label for="m${k}"><b>${esc(it.q)}</b></label><select id="m${k}" data-k="${k}"><option value="">– bitte wählen –</option>${opts.map(o => `<option ${tmp.m[k]===o?'selected':''}>${esc(o)}</option>`).join('')}</select></div>`).join('');
+    el.querySelectorAll('select').forEach(x => x.onchange = () => tmp.m[+x.dataset.k] = x.value);
+  },
+  cipher(s, el){
+    tmp.sh = tmp.sh ?? 0;
+    const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const draw = () => {
+      const sh = +tmp.sh, rows = [0,13].map(o => `<div class="alpha">${[...A.slice(o,o+13)].map(c => `<span>${c}</span>`).join('')}</div><div class="alpha">${[...A.slice(o,o+13)].map((c,k) => `<span class="t">${A[(o+k+sh)%26]}</span>`).join('')}</div>`).join('<div style="height:6px"></div>');
+      $('#ab').innerHTML = rows; $('#shv').textContent = sh;
+    };
+    el.innerHTML = `<div class="cipher">${esc(s.cipher)}</div>
+      <label for="sh">Verschiebung: <span id="shv">0</span></label><input id="sh" type="range" min="0" max="25" value="${tmp.sh}">
+      <div class="dec"><p class="small" style="margin:6px 0">Obere Zeile: echter Buchstabe · rote Zeile: verschlüsselter Buchstabe</p><div id="ab"></div></div>
+      <label for="ans">Die entschlüsselte Botschaft</label><input id="ans" type="text" autocomplete="off" autocapitalize="characters" value="${esc(tmp.ans||'')}">`;
+    $('#sh').oninput = e => { tmp.sh = e.target.value; draw(); };
+    $('#ans').oninput = e => tmp.ans = e.target.value;
+    draw();
+  },
+  gap(s, el){
+    tmp.g = tmp.g || s.gaps.map(() => '');
+    el.innerHTML = `<div class="song">${s.parts.map(p => typeof p === 'number' ? `<select data-k="${p}" aria-label="Lücke ${p+1}"><option value="">…</option>${s.gaps[p].map(o => `<option ${tmp.g[p]===o?'selected':''}>${o}</option>`).join('')}</select>` : p).join('')}</div>`;
+    el.querySelectorAll('select').forEach(x => x.onchange = () => tmp.g[+x.dataset.k] = x.value);
+  }
+};
+
+const CHECK = {
+  order(s){
+    if ((tmp.seq||[]).length < s.items.length) return 'Stell zuerst alle sechs Kartons ins Regal.';
+    return tmp.seq.every((k,i) => k === i) ? true : 'Die Reihenfolge stimmt noch nicht. Tippe einen Karton an, um ihn wieder herauszunehmen.';
+  },
+  number(s){
+    const v = parseInt(tmp.num, 10);
+    if (isNaN(v)) return 'Gib eine Zahl ein.';
+    if (v === 26) return 'Fast! 26 ist die Zahl aller Kerzen. Gefragt sind nur die kleinen roten.';
+    return v === s.answer ? true : 'Das Schloss bleibt zu. Zähl die Tage im Kalender noch einmal genau.';
+  },
+  tf(s){
+    if (tmp.tf.some(v => v === null)) return 'Entscheide dich bei allen fünf Aussagen.';
+    const ok = tmp.tf.every((v,k) => v === s.items[k].a);
+    if (!ok) { document.querySelectorAll('.bulbs i').forEach(b => { b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 180); }); return 'Die Lichterkette flackert kurz – und geht wieder aus. Mindestens eine Aussage ist falsch eingestellt.'; }
+    return true;
+  },
+  match(s){
+    if (tmp.m.some(v => !v)) return 'Wähle bei allen sechs Zeilen eine Antwort.';
+    return tmp.m.every((v,k) => v === s.items[k].a) ? true : 'Die Drehräder klemmen. Mindestens eine Zuordnung passt noch nicht.';
+  },
+  cipher(s){
+    const v = norm(tmp.ans||'');
+    if (!v) return 'Gib die entschlüsselte Botschaft ein.';
+    if (v === norm(s.cipher)) return 'Das ist noch die verschlüsselte Botschaft. Übersetze sie mit dem Schieber.';
+    return [s.answer, ...s.alt].map(norm).includes(v) ? true : 'Passwort falsch. Prüfe die Verschiebung und jeden Buchstaben.';
+  },
+  gap(s){
+    if (tmp.g.some(v => !v)) return 'Fülle alle vier Lücken.';
+    return tmp.g.every((v,k) => v === s.answer[k]) ? true : 'Die Klappe bleibt zu. Achte auf die Reime.';
+  }
+};
+
+function finale(app){
+  app.innerHTML = `<div class="room">${ICON.door}<div><b>Ausgang · Personalflur</b><h2>Die letzte Tür</h2></div></div>
+  <div class="story"><p>Mit Josefs Schlüssel kommst du in den Flur. Vor dir: der Personalausgang. Draußen läuten schon die Glocken zum Gottesdienst. Das Tastenfeld will ein Wort mit sechs Buchstaben.</p></div>
+  <div class="card"><p>Deine goldenen Buchstaben:</p><div class="letters">${ST.map(s => `<span>${s.letter}</span>`).join('')}</div>
+    <div class="note gold">An die Tür hat jemand mit Kreide geschrieben: <b>„Fürchtet euch nicht! Siehe, ich verkündige euch große …“</b> (Lukas 2,10)</div>
+    <p>Bring die Buchstaben in die richtige Reihenfolge.</p>
+    <label for="fw">Lösungswort</label><input id="fw" type="text" maxlength="12" autocomplete="off" autocapitalize="characters">
+    <div class="fb" id="fb" hidden></div>
+    <div class="row"><button class="btn wide" id="chk">Tür öffnen</button></div>
+  </div>`;
+  $('#chk').onclick = () => {
+    const f = $('#fb'); f.hidden = false;
+    if (norm($('#fw').value) === 'FREUDE') { S.phase = 'done'; S.end = Date.now(); save(); render(); scrollTo(0,0); return; }
+    f.className = 'fb no'; f.textContent = 'Die Tür bleibt zu. Lies den Satz an der Tür noch einmal – welches Wort fehlt?';
+  };
+}
+
+function done(app){
+  const used = (S.end - S.start) / 1000, hn = Object.values(S.hints).reduce((a,b) => a+b, 0);
+  const txt = `Escape Room „Heiligabend im Kaufhaus“\nName/Team: ${S.name}\nZeit: ${fmt(used)} min · Tipps: ${hn}\n\n` + ST.map((s,i) => `${s.room}: ${s.think}\n→ ${S.notes[i]||''}`).join('\n\n');
+  app.innerHTML = `${SCENE.replace('GESCHLOSSEN','GEÖFFNET')}
+  <h1>Frohe Weihnachten!</h1>
+  <p class="lead">Die Tür springt auf, kalte Luft und Glockenläuten. <strong>Du bist draußen.</strong></p>
+  <div class="card"><p style="font-family:var(--f1);font-size:19px;font-weight:700">„Fürchtet euch nicht! Siehe, ich verkündige euch große Freude, die allem Volk widerfahren wird; denn euch ist heute der Heiland geboren, welcher ist Christus, der Herr, in der Stadt Davids.“</p><p class="small">Lukas 2,10–11 (Lutherbibel 1912)</p></div>
+  <div class="facts"><div><b>${fmt(used)}</b><span>Minuten</span></div><div><b>${hn}</b><span>Tipps</span></div><div><b>${used <= TOTAL ? '✓' : '+' + fmt(used-TOTAL)}</b><span>${used <= TOTAL ? 'in der Zeit' : 'über der Zeit'}</span></div></div>
+  <div class="card cert"><h3>Deine Denkpausen</h3><p class="small">Zeig diesen Bildschirm deiner Lehrkraft oder kopiere deine Antworten für das Unterrichtsgespräch.</p>
+    <p><b>${esc(S.name)}</b>${S.skipped.length ? ` · <span class="small">von der Lehrkraft freigegeben: Station ${S.skipped.map(k=>k+1).join(', ')}</span>` : ''}</p>
+    <dl>${ST.map((s,i) => `<dt>${esc(s.room)}</dt><dd>${esc(S.notes[i]||'–')}</dd>`).join('')}</dl>
+    <div class="fb yes" id="fb" hidden></div>
+    <div class="row"><button class="btn" id="cp">Antworten kopieren</button><button class="btn ghost" id="rs">Neu starten</button></div>
+  </div>`;
+  $('#cp').onclick = async () => { const f = $('#fb'); f.hidden = false; try { await navigator.clipboard.writeText(txt); f.className='fb yes'; f.textContent = 'Kopiert!'; } catch(e) { f.className='fb no'; f.textContent = 'Kopieren ging nicht. Mach einfach einen Screenshot.'; } };
+  $('#rs').onclick = () => ask('Wirklich neu starten? Deine Antworten werden auf diesem Handy gelöscht.', () => { S = fresh(); save(); tmp = {}; render(); scrollTo(0,0); });
+}
+
+/* ---------- Schnee ---------- */
+const cv = $('#snow'), cx = cv.getContext('2d');
+let flakes = [];
+function size(){ cv.width = innerWidth; cv.height = innerHeight; flakes = Array.from({length: Math.min(70, innerWidth/8)}, () => ({x:Math.random()*cv.width, y:Math.random()*cv.height, r:Math.random()*2+.6, v:Math.random()*.5+.3})); }
+function snow(){ cx.clearRect(0,0,cv.width,cv.height); cx.fillStyle = 'rgba(255,255,255,.55)'; for (const f of flakes){ f.y += f.v; f.x += Math.sin(f.y/40)*.3; if (f.y > cv.height) { f.y = -4; f.x = Math.random()*cv.width; } cx.beginPath(); cx.arc(f.x,f.y,f.r,0,7); cx.fill(); } requestAnimationFrame(snow); }
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { size(); addEventListener('resize', size); snow(); }
+
+render();
+}
+</script>
+</body>
+</html>
