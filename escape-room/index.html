@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Escape Room: Heiligabend im Kaufhaus</title>
-<meta name="claude:search" content="Ein Escape Room für das Handy zum Thema Weihnachten: Nach einem kurzen Infotext ist man als Azubi im Kaufhaus an Heiligabend im Lager eingeschlossen und löst in 30 Minuten sechs Rätsel rund um die Weihnachtsgeschichte, Adventskranz, Christkind, Nächstenliebe und Luthers Weihnachtslied. Nachtgrüne Gestaltung mit Stern, Schnee und Schaufenster. Rätselspiel, Lernspiel, Schulstunde Religion.">
+<meta name="claude:search" content="Ein Escape Room für das Handy zum Thema Weihnachten: Nach einem kurzen Infotext ist man als Azubi im Kaufhaus an Heiligabend im Lager eingeschlossen und löst in 30 Minuten sechs Rätsel rund um die Weihnachtsgeschichte, Adventskranz, Christkind, Nächstenliebe und Luthers Weihnachtslied. Nachtgrüne Gestaltung mit Stern, Schnee, bewegten Bildern zu jeder Station, Konfetti, Klangeffekten und Spieluhr-Musik. Rätselspiel, Lernspiel, Schulstunde Religion.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
@@ -22,11 +22,11 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:0}
 header{position:sticky;top:0;z-index:5;background:rgba(12,38,33,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.bar{max-width:720px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar{max-width:720px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .clock{font:700 22px/1 var(--f2);font-variant-numeric:tabular-nums;color:var(--gold);display:flex;align-items:center;gap:6px}
 .clock.over{color:#ff8a8a}
-.inv{display:flex;gap:5px;margin-inline-start:auto}
-.inv span{width:30px;height:34px;border-radius:6px;display:grid;place-items:center;font:900 18px var(--f1);background:var(--bg2);border:1px dashed var(--line);color:var(--dim)}
+.inv{display:flex;gap:4px;margin-inline-start:auto}
+.inv span{width:25px;height:32px;border-radius:6px;display:grid;place-items:center;font:900 18px var(--f1);background:var(--bg2);border:1px dashed var(--line);color:var(--dim)}
 .inv span.got{background:var(--gold);color:#3a2600;border:0}
 .prog{height:4px;background:var(--bg2)}.prog i{display:block;height:100%;background:var(--red);transition:width .5s}
 main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:20px 16px}
@@ -111,14 +111,36 @@ details.hints summary{cursor:pointer;min-height:44px;display:flex;align-items:ce
 .cert dt{font-weight:700;margin-top:10px}.cert dd{margin:2px 0 0;color:var(--soft)}
 .overlay{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px}
 .overlay .card{max-width:420px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#snow{display:none}}
+.banner{display:block;width:100%;height:auto;border-radius:16px;margin:0 0 14px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.room.t{display:block;margin:0 0 6px}
+.ib{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--light);display:grid;place-items:center;padding:0}
+.ib .x{display:none}.ib[aria-pressed=false] .x{display:inline}.ib[aria-pressed=false]{color:var(--dim)}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:8}
+main>*{animation:in .45s ease-out both}main>*:nth-child(2){animation-delay:.07s}main>*:nth-child(3){animation-delay:.14s}main>*:nth-child(4){animation-delay:.21s}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.swing{transform-origin:300px 0;animation:swing 3.2s ease-in-out infinite alternate}@keyframes swing{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:fl .45s ease-in-out infinite alternate}@keyframes fl{from{transform:scale(1,1)}to{transform:scale(.75,1.3)}}
+.tw{animation:tw 1.8s ease-in-out infinite alternate}.tw.d1{animation-delay:-.6s}.tw.d2{animation-delay:-1.2s}@keyframes tw{from{opacity:.3}to{opacity:1}}
+.blink{animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.rise{transform-box:fill-box;animation:rise 3.6s linear infinite}.rise.d1{animation-delay:-1.2s}.rise.d2{animation-delay:-2.4s}@keyframes rise{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(30px,-110px) rotate(20deg);opacity:0}}
+.steam{animation:steam 2.8s ease-in-out infinite}.steam.d1{animation-delay:-1.4s}@keyframes steam{0%{transform:translateY(6px);opacity:0}40%{opacity:.7}100%{transform:translateY(-22px);opacity:0}}
+.coin{animation:coin 2.6s ease-in infinite}@keyframes coin{0%{transform:translateY(-70px);opacity:0}20%{opacity:1}65%{transform:translateY(0);opacity:1}72%,100%{transform:translateY(4px);opacity:0}}
+.rock{transform-origin:330px 200px;animation:rock 1.6s ease-in-out infinite alternate}@keyframes rock{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.hand{transform-origin:560px 62px;animation:hand 60s steps(60) infinite}@keyframes hand{to{transform:rotate(360deg)}}
+.door{transform-box:fill-box;transform-origin:0 50%;transition:transform 1.4s cubic-bezier(.5,0,.2,1)}.open .door{transform:scaleX(.1)}
+.pop{animation:pop .7s cubic-bezier(.2,1.6,.4,1) both}@keyframes pop{from{transform:scale(0) rotate(-25deg)}to{transform:none}}
+.inv span.new{animation:pop .7s .4s cubic-bezier(.2,1.6,.4,1) both}
+.clock.low{animation:pulse 1s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.1)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#snow,#fx{display:none}}
 </style>
 </head>
 <body>
-<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="snow" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
 <header>
   <div class="bar">
-    <div class="clock" id="clock" aria-label="Restzeit">⏱ <span id="time">30:00</span></div>
+    <div class="clock" id="clock" aria-label="Restzeit"><span id="time">30:00</span></div>
+    <button class="ib" id="bm" aria-pressed="false" aria-label="Musik an oder aus" title="Musik"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/><path class="x" d="M3 3l18 18" stroke="#ff8a8a" stroke-width="2.5"/></svg></button>
+    <button class="ib" id="bs" aria-pressed="true" aria-label="Klangeffekte an oder aus" title="Klänge"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2"/><path class="x" d="M3 3l18 18" stroke="#ff8a8a" stroke-width="2.5"/></svg></button>
     <div class="inv" id="inv" aria-label="Gefundene Buchstaben"></div>
   </div>
   <div class="prog"><i id="prog" style="width:0"></i></div>
@@ -279,10 +301,13 @@ function tick(){
   const used = ((S.end || Date.now()) - S.start) / 1000 + (S.pen || 0), left = TOTAL - used;
   t.textContent = left >= 0 ? fmt(left) : '+' + fmt(-left);
   clock.classList.toggle('over', left < 0);
+  clock.classList.toggle('low', left >= 0 && left < 300 && !S.end);
 }
+let lastGot = 99;
 function head(){
   const got = (S.phase === 'intro' || S.phase === 'read') ? 0 : (S.phase === 'final' || S.phase === 'done') ? ST.length : S.st + (S.phase === 'reward' ? 1 : 0);
-  $('#inv').innerHTML = ST.map((s,i) => `<span class="${i < got ? 'got' : ''}">${i < got ? s.letter : '?'}</span>`).join('');
+  $('#inv').innerHTML = ST.map((s,i) => `<span class="${i < got ? 'got' : ''}${i === got-1 && got > lastGot ? ' new' : ''}">${i < got ? s.letter : '?'}</span>`).join('');
+  lastGot = got;
   const steps = ST.length + 1, done = S.phase === 'done' ? steps : (S.phase === 'final' ? ST.length : got);
   $('#prog').style.width = (done / steps * 100) + '%';
   tick();
@@ -300,11 +325,11 @@ function ask(text, yes){
 const SCENE = `<svg class="scene" viewBox="0 0 640 380" role="img" aria-label="Das Kaufhaus Morgenstern bei Nacht, das Schaufenster leuchtet, über dem Dach steht ein Stern">
 <rect width="640" height="380" fill="#0f3029"/>
 <g fill="#fff" opacity=".7"><circle cx="40" cy="40" r="1.5"/><circle cx="120" cy="80" r="1"/><circle cx="210" cy="30" r="1.5"/><circle cx="540" cy="50" r="1.2"/><circle cx="600" cy="110" r="1.5"/><circle cx="470" cy="20" r="1"/><circle cx="90" cy="140" r="1"/></g>
-<path d="M500 52l7 17 18 2-14 11 4 18-15-9-15 9 4-18-14-11 18-2z" fill="#f4c44f"/><path d="M507 100 470 250" stroke="#f4c44f" stroke-width="2" opacity=".35"/>
+<path class="tw" d="M500 52l7 17 18 2-14 11 4 18-15-9-15 9 4-18-14-11 18-2z" fill="#f4c44f"/><path d="M507 100 470 250" stroke="#f4c44f" stroke-width="2" opacity=".35"/>
 <rect x="70" y="120" width="420" height="230" fill="#e9e3d6"/><rect x="70" y="112" width="420" height="16" fill="#d62839"/>
 <rect x="110" y="135" width="340" height="40" rx="4" fill="#13211d"/><text x="280" y="162" fill="#f4c44f" font-family="Georgia,serif" font-size="22" font-weight="700" text-anchor="middle">Kaufhaus Morgenstern</text>
 <rect x="95" y="195" width="190" height="130" fill="#f8d98a"/><rect x="95" y="195" width="190" height="130" fill="none" stroke="#8b6b33" stroke-width="6"/>
-<path d="M190 210l-40 60h80z" fill="#2f7a4f"/><path d="M190 230l-50 70h100z" fill="#2a6d46"/><rect x="183" y="300" width="14" height="18" fill="#8b6b33"/><circle cx="175" cy="255" r="5" fill="#d62839"/><circle cx="205" cy="280" r="5" fill="#d62839"/><circle cx="190" cy="240" r="4" fill="#fff"/><path d="M190 203l3 6 7 1-5 4 1 7-6-3-6 3 1-7-5-4 7-1z" fill="#d62839"/>
+<path d="M190 210l-40 60h80z" fill="#2f7a4f"/><path d="M190 230l-50 70h100z" fill="#2a6d46"/><rect x="183" y="300" width="14" height="18" fill="#8b6b33"/><circle class="tw" cx="175" cy="255" r="5" fill="#d62839"/><circle class="tw d1" cx="205" cy="280" r="5" fill="#d62839"/><circle class="tw d2" cx="190" cy="240" r="4" fill="#fff"/><circle class="tw d1" cx="170" cy="290" r="4" fill="#f4c44f"/><circle class="tw d2" cx="212" cy="255" r="4" fill="#f4c44f"/><path d="M190 203l3 6 7 1-5 4 1 7-6-3-6 3 1-7-5-4 7-1z" fill="#d62839"/>
 <rect x="120" y="300" width="30" height="22" fill="#d62839"/><rect x="232" y="304" width="34" height="18" fill="#2a6d46"/><rect x="246" y="304" width="5" height="18" fill="#f4c44f"/>
 <rect x="320" y="200" width="130" height="150" fill="#5a3d1c"/><rect x="330" y="210" width="110" height="140" fill="#6d4b25"/><rect x="412" y="262" width="20" height="28" rx="3" fill="#13211d"/><g fill="#f4c44f"><circle cx="418" cy="270" r="2"/><circle cx="426" cy="270" r="2"/><circle cx="418" cy="278" r="2"/><circle cx="426" cy="278" r="2"/></g><circle cx="422" cy="285" r="2" fill="#d62839"/>
 <text x="385" y="240" fill="#f4c44f" font-family="Arial,sans-serif" font-size="13" font-weight="700" text-anchor="middle">GESCHLOSSEN</text>
@@ -350,16 +375,16 @@ function reading(app){
   ${INFO.map((x,k) => `<div class="card"><h3>${k+1}. ${x[0]}</h3>${x[1]}</div>`).join('')}
   <div class="card"><p>Alles gelesen? Danach können Sie den Text nicht mehr öffnen.</p><div class="row"><button class="btn ghost" id="bk">Zurück</button><button class="btn" id="go">Gelesen – Escape Room starten</button></div></div>`;
   $('#bk').onclick = () => { S.phase = 'intro'; save(); render(); scrollTo(0,0); };
-  $('#go').onclick = () => ask('Haben Sie den Infotext gelesen? Nach dem Start können Sie ihn nicht mehr öffnen.', () => { S.start = Date.now(); S.phase = 'puzzle'; S.st = 0; save(); tmp = {}; render(); scrollTo(0,0); });
+  $('#go').onclick = () => ask('Haben Sie den Infotext gelesen? Nach dem Start können Sie ihn nicht mehr öffnen.', () => { A.fx('unlock'); S.start = Date.now(); S.phase = 'puzzle'; S.st = 0; save(); tmp = {}; render(); scrollTo(0,0); });
 }
 
 function station(app){
   const s = ST[S.st], i = S.st;
-  const top = `<div class="room">${ICON[s.icon]}<div><b>${s.room}</b><h2>${s.title}</h2></div></div>`;
+  const top = banner(i, S.phase === 'reward') + `<div class="room t"><b>${s.room}</b><h2>${s.title}</h2></div>`;
   if (S.phase === 'reward') {
     const note = S.notes[i] || '';
     app.innerHTML = `${top}
-    <div class="card reward"><p>${s.done}</p><div class="big">${s.letter}</div><p class="small">Der Buchstabe ist jetzt oben in Ihrer Leiste.</p></div>
+    <div class="card reward"><p>${s.done}</p><div class="big pop">${s.letter}</div><p class="small">Der Buchstabe ist jetzt oben in Ihrer Leiste.</p></div>
     <div class="card">${s.think ? `<h3>Denkpause</h3><p>${s.think}</p>
       <label for="th">Ihre Gedanken (mindestens ein Satz)</label>
       <textarea id="th" maxlength="800">${esc(note)}</textarea>` : ''}
@@ -390,10 +415,11 @@ function station(app){
     const ok = CHECK[s.type](s);
     const f = $('#fb');
     f.hidden = false;
-    if (ok === true) { solve(); return; }
+    if (ok === true) { A.fx('ok'); setTimeout(() => { A.fx('letter'); burst(); }, 350); solve(); return; }
     const incomplete = typeof ok === 'string' && ok[0] === '!';
     const key = JSON.stringify({...tmp, sh: 0});
     if (!incomplete && key !== lastTry) { lastTry = key; S.tries[i] = (S.tries[i] || 0) + 1; save(); hints(i); }
+    A.fx(incomplete ? 'tap' : 'bad');
     f.className = 'fb no'; f.textContent = (incomplete ? ok.slice(1) : ok) || 'Das stimmt noch nicht. Versuchen Sie es noch einmal.';
     const c = f.closest('.card'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
   };
@@ -412,7 +438,7 @@ function hints(i){
     `<p class="small" style="margin-top:12px"><label for="mc" style="display:inline;font-weight:400">Lehrkraft-Code:</label> <input id="mc" type="text" style="width:150px;min-height:40px;display:inline-block" autocomplete="off"> <button class="btn ghost" id="mb" style="min-height:40px;padding:6px 14px">Station freigeben</button></p>`;
   $('#hd').querySelector('summary').textContent = `Tipps (${n} von 3 genutzt · ${tr} ${tr === 1 ? 'Fehlversuch' : 'Fehlversuche'})`;
   const hb = $('#hb');
-  if (hb) hb.onclick = () => ask(`${name} anzeigen? Dafür ${PEN[n] === 60 ? 'wird Ihnen 1 Minute' : 'werden Ihnen ' + PEN[n]/60 + ' Minuten'} von der Uhr abgezogen.`, () => { S.hints[i] = n + 1; S.pen = (S.pen || 0) + PEN[n]; save(); hints(i); tick(); $('#hd').open = true; });
+  if (hb) hb.onclick = () => ask(`${name} anzeigen? Dafür ${PEN[n] === 60 ? 'wird Ihnen 1 Minute' : 'werden Ihnen ' + PEN[n]/60 + ' Minuten'} von der Uhr abgezogen.`, () => { A.fx('hint'); S.hints[i] = n + 1; S.pen = (S.pen || 0) + PEN[n]; save(); hints(i); tick(); $('#hd').open = true; });
   $('#mb').onclick = () => { if (norm($('#mc').value) === MASTER) { if (!S.skipped.includes(i)) S.skipped.push(i); solve(); } else { $('#mc').value = ''; } };
 }
 
@@ -509,7 +535,7 @@ const CHECK = {
 };
 
 function finale(app){
-  app.innerHTML = `<div class="room">${ICON.door}<div><b>Ausgang · Personalflur</b><h2>Die letzte Tür</h2></div></div>
+  app.innerHTML = `${EXIT}<div class="room t"><b>Ausgang · Personalflur</b><h2>Die letzte Tür</h2></div>
   <div class="story"><p>Mit Josefs Schlüssel kommen Sie in den Flur. Vor Ihnen: der Personalausgang. Draußen läuten schon die Glocken zum Gottesdienst. Das Tastenfeld will ein Wort mit sechs Buchstaben.</p></div>
   <div class="card"><p>Ihre goldenen Buchstaben:</p><div class="letters">${ST.map(s => `<span>${s.letter}</span>`).join('')}</div>
     <div class="note gold">An die Tür hat jemand mit Kreide geschrieben: <b>„Fürchtet euch nicht! Siehe, ich verkündige euch große …“</b> (Lukas 2,10)</div>
@@ -520,7 +546,14 @@ function finale(app){
   </div>`;
   $('#chk').onclick = () => {
     const f = $('#fb'); f.hidden = false;
-    if (norm($('#fw').value) === 'FREUDE') { S.phase = 'done'; S.end = Date.now(); save(); render(); scrollTo(0,0); return; }
+    if (norm($('#fw').value) === 'FREUDE') {
+      S.phase = 'done'; S.end = Date.now(); save();
+      f.className = 'fb yes'; f.textContent = 'Richtig! Die Tür geht auf …'; $('#chk').disabled = true;
+      A.fx('unlock'); scrollTo({top:0, behavior:'smooth'}); $('.banner').classList.add('open');
+      setTimeout(() => { A.fx('bells'); render(); scrollTo(0,0); burst(160); }, RM ? 0 : 1700);
+      return;
+    }
+    A.fx('bad');
     f.className = 'fb no'; f.textContent = 'Die Tür bleibt zu. Lesen Sie den Satz an der Tür noch einmal – welches Wort fehlt?';
   };
 }
@@ -543,12 +576,159 @@ function done(app){
   $('#rs').onclick = () => ask('Wirklich neu starten? Ihre Antworten werden auf diesem Handy gelöscht.', () => { S = fresh(); save(); tmp = {}; render(); scrollTo(0,0); });
 }
 
+/* ---------- Bilder der Stationen ---------- */
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const box = (x,y,l,r=0) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-26" y="-22" width="52" height="44" rx="3" fill="#c99a58"/><rect x="-26" y="-22" width="52" height="8" fill="#a77a3c"/><text y="13" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="20" fill="#5a3d1c">${l}</text></g>`;
+const star = (x,y,r,c='#f4c44f',cl='') => `<path class="${cl}" fill="${c}" d="${[...Array(10)].map((_,k)=>{const a=Math.PI/5*k-Math.PI/2, q=k%2?r*.45:r; return (k?'L':'M')+(x+q*Math.cos(a)).toFixed(1)+' '+(y+q*Math.sin(a)).toFixed(1)}).join('')}z"/>`;
+const glint = s => s ? star(600,36,16,'#f4c44f','tw') + star(40,40,9,'#fff','tw d1') : '';
+const BAN = [
+ s => `<rect width="640" height="240" fill="#22423a"/><rect y="196" width="640" height="44" fill="#16302a"/>
+  <g stroke="#7d918a"><path d="M40 28V196M432 28V196" stroke-width="6"/><path d="M40 62H432M40 128H432" stroke-width="8"/></g>
+  <g><rect x="60" y="40" width="70" height="18" rx="9" fill="#d62839"/><rect x="140" y="40" width="70" height="18" rx="9" fill="#f4c44f"/><rect x="220" y="40" width="70" height="18" rx="9" fill="#2f7a4f"/><rect x="300" y="40" width="70" height="18" rx="9" fill="#e9e3d6"/></g>
+  ${s ? [...'HIRTEN'].map((l,k) => box(78+62*k,106,l)).join('') : [['T',90,176,-12],['E',170,180,8],['H',250,172,-4],['R',330,178,-9],['I',400,182,5],['N',470,176,14]].map(b => box(b[1],b[2],b[0],b[3])).join('')}
+  <g class="swing"><path d="M300 0v42" stroke="#888" stroke-width="3"/><path d="M300 58 230 200h140z" fill="#fff3c4" opacity=".1"/><path d="M276 60q24-32 48 0z" fill="#d62839"/><circle cx="300" cy="61" r="6" fill="#fff6d0"/></g>
+  <rect x="500" y="40" width="100" height="156" fill="#5a3d1c"/><rect x="510" y="50" width="80" height="146" fill="#6d4b25"/><rect x="566" y="104" width="18" height="26" rx="3" fill="#13211d"/><circle cx="575" cy="122" r="3.5" fill="${s?'#3ddc84':'#ff4d4d'}" class="${s?'':'blink'}"/>`,
+ s => { const c = [...Array(26)].map((_,k) => { const a = Math.PI*2*k/26 - Math.PI/2; return [320+190*Math.cos(a), 168+34*Math.sin(a), k%7===0]; }).sort((a,b) => a[1]-b[1]);
+  return `<rect width="640" height="240" fill="#3a2a22"/><rect y="200" width="640" height="40" fill="#2a1d17"/>
+  ${[[90,40,10],[200,62,8],[440,50,9],[560,70,11]].map((p,k) => `<path d="M${p[0]} 0V${p[1]-p[2]}" stroke="#8b6b33"/>` + star(p[0],p[1],p[2],'#f4c44f','tw d'+(k%3))).join('')}
+  <ellipse cx="320" cy="168" rx="190" ry="34" fill="none" stroke="#2f7a4f" stroke-width="20"/>
+  <ellipse cx="320" cy="168" rx="190" ry="34" fill="none" stroke="#8b6b33" stroke-width="6"/>
+  <g stroke="#7a5a2a" stroke-width="5">${[...Array(8)].map((_,k) => { const a = Math.PI*k/4; return `<path d="M320 168L${(320+186*Math.cos(a)).toFixed(0)} ${(168+32*Math.sin(a)).toFixed(0)}"/>`; }).join('')}</g><ellipse cx="320" cy="168" rx="22" ry="7" fill="#5a3d1c"/>
+  ${s ? c.map(([x,y,w]) => { const h = w ? 34 : 20, b = w ? 9 : 6; return `<rect x="${(x-b/2).toFixed(1)}" y="${(y-h).toFixed(1)}" width="${b}" height="${h}" rx="2" fill="${w?'#fbf7ec':'#d62839'}"/><path class="flame" d="M${x.toFixed(1)} ${(y-h-13).toFixed(1)}q5 8 0 12q-5-4 0-12z" fill="#f4c44f"/>`; }).join('') : ''}
+  <g transform="translate(520 150)"><rect width="90" height="50" rx="4" fill="#8b6b33"/><rect y="${s?-14:0}" width="90" height="10" rx="3" fill="#a37f44" ${s?'transform="rotate(-12)"':''}/><rect x="36" y="20" width="18" height="20" rx="3" fill="${s?'#3ddc84':'#c9c9c9'}"/></g>`; },
+ s => `<rect width="640" height="240" fill="#1d3447"/><rect y="200" width="640" height="40" fill="#142636"/>
+  <path d="M20 30Q170 80 320 40T620 40" stroke="#0d1a24" stroke-width="2" fill="none"/>
+  ${[[95,49],[170,57],[245,54],[395,25],[545,25]].map((p,k) => `<ellipse class="${s?'tw d'+(k%3):''}" cx="${p[0]}" cy="${p[1]+12}" rx="7" ry="10" fill="${s?['#f4c44f','#d62839','#3ddc84','#f4c44f','#d62839'][k]:'#4b5a66'}"/>`).join('')}
+  <g transform="translate(140 0)"><circle cx="0" cy="168" r="30" fill="#a8743a"/><circle cx="0" cy="124" r="22" fill="#a8743a"/><circle cx="-17" cy="106" r="9" fill="#a8743a"/><circle cx="17" cy="106" r="9" fill="#a8743a"/><ellipse cx="0" cy="132" rx="9" ry="6" fill="#d9b48a"/><circle cx="-8" cy="120" r="3" fill="#13211d"/><circle cx="8" cy="120" r="3" fill="#13211d"/><path d="M-12 150h24" stroke="#d62839" stroke-width="6"/></g>
+  <g class="${s?'rock':''}"><path d="M260 196q70 22 140 0" stroke="#8b6b33" stroke-width="8" fill="none"/><path d="M285 198v-38M375 198v-38" stroke="#8b6b33" stroke-width="6"/><ellipse cx="330" cy="150" rx="55" ry="22" fill="#e9e3d6"/><path d="M372 140l22-40 18 10-14 34z" fill="#e9e3d6"/><path d="M394 100l-12 18" stroke="#d62839" stroke-width="10"/><circle cx="400" cy="112" r="3" fill="#13211d"/><path d="M276 140q-20 10-18 30" stroke="#d62839" stroke-width="6" fill="none"/></g>
+  <g transform="translate(440 140)"><rect width="56" height="60" fill="#d62839"/><rect x="24" width="8" height="60" fill="#f4c44f"/><rect x="10" y="-36" width="40" height="36" fill="#2f7a4f"/><rect x="26" y="-36" width="8" height="36" fill="#f4c44f"/></g>
+  <path d="M530 200L640 92V128L566 200z" fill="#6b7f8c"/><path d="M520 180L640 66" stroke="#13211d" stroke-width="6"/>${glint(s)}`,
+ s => `<rect width="640" height="240" fill="#26403a"/><rect y="200" width="640" height="40" fill="#193029"/>
+  <rect x="60" y="140" width="440" height="60" fill="#d9d2c3"/><rect x="60" y="132" width="440" height="10" fill="#8b6b33"/>
+  <rect x="100" y="80" width="120" height="54" rx="6" fill="#2b2b2b"/><rect x="112" y="90" width="66" height="20" fill="#3ddc84" opacity=".85"/><text x="145" y="105" font-size="13" text-anchor="middle" font-family="monospace" fill="#0b2a18">24,12</text>
+  <g fill="#777">${[0,1,2].map(r => [0,1,2,3].map(c => `<rect x="${114+c*16}" y="${115+r*6}" width="12" height="4" rx="1"/>`).join('')).join('')}</g>
+  <circle class="coin" cx="390" cy="66" r="9" fill="#f4c44f" stroke="#b98a14" stroke-width="2"/>
+  <rect x="340" y="70" width="100" height="62" rx="6" fill="#2f7a4f"/><rect x="372" y="70" width="36" height="5" rx="2" fill="#0c2621"/>
+  <path d="M390 120c-11-7-15-12-15-17a7 7 0 0 1 15-2 7 7 0 0 1 15 2c0 5-4 10-15 17z" fill="#fff"/>
+  ${s ? `<path d="M424 102v-8a8 8 0 0 1 16 0" stroke="#bbb" stroke-width="4" fill="none" transform="rotate(-30 432 100)"/><rect x="420" y="104" width="22" height="16" rx="3" fill="#3ddc84"/>` : `<path d="M424 104v-8a8 8 0 0 1 16 0v8" stroke="#bbb" stroke-width="4" fill="none"/><rect x="420" y="104" width="22" height="16" rx="3" fill="#c9c9c9"/>`}
+  <g transform="translate(540 130)"><path d="M10 0q15-30 30 0" stroke="#e9e3d6" stroke-width="4" fill="none"/><rect y="0" width="50" height="66" rx="3" fill="#d62839"/>${star(25,32,11,'#f4c44f')}</g>${glint(s)}`,
+ s => `<rect width="640" height="240" fill="#22343f"/><rect y="200" width="640" height="40" fill="#18262f"/>
+  <rect x="80" y="160" width="480" height="12" fill="#8b6b33"/><path d="M100 172v28M540 172v28" stroke="#6d4b25" stroke-width="8"/>
+  <rect x="200" y="34" width="240" height="116" rx="8" fill="#13211d"/><rect x="212" y="46" width="216" height="92" fill="${s?'#0f3d2a':'#0b1a24'}"/><path d="M300 150h40l6 10h-52z" fill="#13211d"/>
+  <text x="${s?320:312}" y="104" font-family="Georgia,serif" font-size="30" font-weight="700" text-anchor="middle" fill="${s?'#3ddc84':'#f4c44f'}" letter-spacing="4">${s?'FRIEDE':'IULHGH'}</text>
+  ${s ? '' : '<rect class="blink" x="372" y="80" width="12" height="28" fill="#f4c44f"/><g transform="translate(404 56)"><rect width="14" height="11" y="6" rx="2" fill="#ff8a8a"/><path d="M3 6v-3a4 4 0 0 1 8 0v3" stroke="#ff8a8a" stroke-width="2" fill="none"/></g>'}
+  <g transform="translate(470 108)"><path d="M0 0h56l8 20h-24l-8 30h-14l4-30h-22z" fill="#d62839"/><circle cx="16" cy="10" r="5" fill="#f4c44f"/></g>
+  <g>${[0,1,2,3].map(k => `<rect x="${104+k*24}" y="138" width="20" height="14" rx="2" fill="#f4c44f"/><text x="${114+k*24}" y="149" font-size="9" text-anchor="middle" font-family="monospace" fill="#5a3d1c">${'IULH'[k]}</text>`).join('')}</g>${glint(s)}`,
+ s => `<rect width="640" height="240" fill="#2d3a2a"/><rect y="200" width="640" height="40" fill="#1e2a1c"/>
+  <rect x="40" y="30" width="120" height="100" fill="#0d1f2e" stroke="#8b6b33" stroke-width="6"/><path d="M100 30v100M40 80h120" stroke="#8b6b33" stroke-width="4"/><circle cx="135" cy="52" r="10" fill="#f6efd0"/><circle cx="130" cy="49" r="9" fill="#0d1f2e"/>${star(65,50,4,'#fff','tw')}${star(80,108,3,'#fff','tw d1')}
+  <circle cx="560" cy="62" r="30" fill="#e9e3d6" stroke="#8b6b33" stroke-width="5"/><path d="M560 62v-18M560 62h12" stroke="#13211d" stroke-width="3"/><path class="hand" d="M560 62v-24" stroke="#d62839" stroke-width="1.5"/>
+  <rect x="180" y="150" width="340" height="12" fill="#8b6b33"/><path d="M200 162v38M500 162v38" stroke="#6d4b25" stroke-width="8"/>
+  <rect x="230" y="96" width="110" height="54" rx="8" fill="#d62839"/><circle cx="262" cy="124" r="16" fill="#13211d"/><circle cx="262" cy="124" r="7" fill="#a51c2b"/><rect x="290" y="110" width="40" height="8" rx="2" fill="#fff"/><rect x="290" y="126" width="40" height="5" rx="2" fill="#fbd3d8"/><path d="M250 96l40-26" stroke="#bbb" stroke-width="3"/>
+  ${['M330 80c0-8 10-8 10-16v24a5 5 0 1 1-4-5', 'M300 70v22a5 5 0 1 1-4-5V66l14-4v24a5 5 0 1 1-4-5', 'M350 92c0-8 10-8 10-16v24a5 5 0 1 1-4-5'].map((d,k) => `<path class="rise d${k}" d="${d}" fill="none" stroke="#f4c44f" stroke-width="3"/>`).join('')}
+  <g transform="translate(410 118)"><rect width="30" height="32" rx="4" fill="#e9e3d6"/><path d="M30 8q12 2 0 16" stroke="#e9e3d6" stroke-width="4" fill="none"/><path class="steam" d="M10 -4q-6-8 0-16" stroke="#cfd8d4" stroke-width="2" fill="none"/><path class="steam d1" d="M20 -4q-6-8 0-16" stroke="#cfd8d4" stroke-width="2" fill="none"/></g>
+  <g transform="translate(440 30)"><rect width="60" height="70" rx="4" fill="#5a3d1c"/>${s ? '<rect width="10" height="70" rx="2" fill="#6d4b25" x="-10"/><path d="M30 14v26" stroke="#bbb" stroke-width="2"/><circle cx="30" cy="44" r="7" fill="none" stroke="#f4c44f" stroke-width="3"/><path d="M30 51v12h6" stroke="#f4c44f" stroke-width="3" fill="none"/>' : '<rect x="6" y="6" width="48" height="58" rx="3" fill="#6d4b25"/><rect x="44" y="30" width="6" height="10" rx="2" fill="#c9c9c9"/>'}</g>${glint(s)}`
+];
+const banner = (i, s) => `<svg class="banner" viewBox="0 0 640 240" role="img" aria-label="${esc(ST[i].room)}${s ? ', gelöst' : ''}">${BAN[i](s)}</svg>`;
+const EXIT = `<svg class="banner" viewBox="0 0 640 240" role="img" aria-label="Der Personalausgang mit Tastenfeld">
+  <rect width="640" height="240" fill="#2a2f3a"/><rect y="200" width="640" height="40" fill="#1c2029"/><path d="M0 200L120 170H520L640 200" fill="#232833"/>
+  <rect x="270" y="14" width="100" height="24" rx="3" fill="#1f8a55"/><text x="320" y="31" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">AUSGANG</text>
+  <rect x="240" y="44" width="160" height="156" fill="#fff3c4"/>${star(320,100,22,'#f4c44f','tw')}<path d="M250 200L230 240H410L390 200z" fill="#fff3c4" opacity=".25"/>
+  <rect x="234" y="40" width="172" height="160" fill="none" stroke="#6d4b25" stroke-width="8"/>
+  <g class="door"><rect x="240" y="44" width="160" height="156" fill="#6d4b25"/><rect x="252" y="56" width="136" height="60" rx="3" fill="#7d5a2e"/><rect x="252" y="126" width="136" height="64" rx="3" fill="#7d5a2e"/><rect x="360" y="112" width="22" height="30" rx="3" fill="#13211d"/><circle class="blink" cx="371" cy="135" r="3" fill="#ff4d4d"/></g>
+  <g transform="translate(80 120)"><path d="M0 80V20l30-30 30 30v60z" fill="#2f7a4f"/><path d="M30 -10l-40 50h80z" fill="#246b4c"/></g>${star(500,70,8,'#fff','tw d1')}${star(560,110,6,'#fff','tw d2')}</svg>`;
+
+/* ---------- Klang: Spieluhr und Effekte (Web Audio, keine Dateien) ---------- */
+const A = {
+  c: null, out: null, mus: null, timer: 0,
+  pref: (() => { try { return Object.assign({fx: true, music: false}, JSON.parse(localStorage.getItem(KEY + '-ton'))); } catch(e) { return {fx: true, music: false}; } })(),
+  keep(){ try { localStorage.setItem(KEY + '-ton', JSON.stringify(this.pref)); } catch(e) {} },
+  ctx(){
+    try {
+      if (!this.c) { this.c = new (window.AudioContext || window.webkitAudioContext)(); this.out = this.c.createGain(); this.out.gain.value = .5; this.out.connect(this.c.destination); }
+      if (this.c.state === 'suspended') this.c.resume().catch(() => {});
+    } catch(e) { this.c = null; }
+    return this.c;
+  },
+  note(f, t, d, v = .2, type = 'sine', dest){
+    const o = this.c.createOscillator(), g = this.c.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g); g.connect(dest || this.out); o.start(t); o.stop(t + d + .05);
+  },
+  fx(name){
+    if (!this.pref.fx || !this.ctx()) return;
+    const t = this.c.currentTime + .01, n = (...a) => this.note(...a);
+    const bell = (f, at) => { n(f, at, 2.6, .16); n(f*2.76, at, 1.2, .05); n(f*5.4, at, .6, .025); };
+    ({
+      tap: () => n(1300, t, .06, .06, 'triangle'),
+      ok: () => [784, 988, 1175, 1568].forEach((f,k) => { n(f, t+k*.09, .7, .16); n(f*2, t+k*.09, .3, .04); }),
+      letter: () => [1568, 2093, 2637, 3136].forEach((f,k) => n(f, t+k*.05, .4, .06, 'triangle')),
+      bad: () => { n(220, t, .18, .07, 'square'); n(165, t+.16, .32, .07, 'square'); },
+      hint: () => [880, 740, 587].forEach((f,k) => n(f, t+k*.14, .35, .1, 'triangle')),
+      unlock: () => { n(180, t, .08, .25, 'square'); n(360, t+.09, .12, .15, 'triangle'); n(720, t+.2, .4, .1); },
+      bells: () => [784, 659, 523, 392, 784, 659, 523, 392].forEach((f,k) => bell(f, t + k*.42))
+    }[name] || (() => {}))();
+  },
+  /* „Stille Nacht“ (Franz Xaver Gruber, 1818, gemeinfrei) als Spieluhr. [Halbtöne ab c'', Achtel] */
+  SONG: [[-5,3],[-3,1],[-5,2],[-8,6],[-5,3],[-3,1],[-5,2],[-8,6],[2,4],[2,2],[-1,6],[0,4],[0,2],[-5,6],
+    [-3,4],[-3,2],[0,3],[-1,1],[-3,2],[-5,3],[-3,1],[-5,2],[-8,6],[-3,4],[-3,2],[0,3],[-1,1],[-3,2],[-5,3],[-3,1],[-5,2],[-8,6],
+    [2,4],[2,2],[5,3],[2,1],[-1,2],[0,6],[4,6],[0,3],[-5,1],[-8,2],[-5,3],[-7,1],[-10,2],[-12,12]],
+  BASS: 'CCCCGGCCFFCCFFCCGGCCCGCC',
+  play(){
+    this.stop();
+    if (!this.ctx()) return;
+    const c = this.c, E = .3, hz = n => 523.25 * 2 ** (n/12), root = {C:-24, G:-29, F:-31};
+    this.mus = c.createGain(); this.mus.gain.value = .8; this.mus.connect(this.out);
+    let t = c.currentTime + .15;
+    const t0 = t;
+    for (const [n, d] of this.SONG) { this.note(hz(n), t, 1.8, .1, 'sine', this.mus); this.note(hz(n+12), t, .5, .02, 'sine', this.mus); t += d * E; }
+    [...this.BASS].forEach((ch, b) => { const r = root[ch]; this.note(hz(r), t0 + b*6*E, 1.6, .07, 'sine', this.mus); this.note(hz(r+7), t0 + (b*6+3)*E, 1.2, .045, 'sine', this.mus); });
+    this.timer = setTimeout(() => { if (this.pref.music) this.play(); }, (t - c.currentTime + 3) * 1000);
+  },
+  stop(){
+    clearTimeout(this.timer);
+    if (this.mus && this.c) { const g = this.mus; g.gain.setTargetAtTime(0, this.c.currentTime, .1); setTimeout(() => g.disconnect(), 600); }
+    this.mus = null;
+  }
+};
+function soundButtons(){
+  $('#bm').setAttribute('aria-pressed', A.pref.music); $('#bs').setAttribute('aria-pressed', A.pref.fx);
+}
+$('#bm').onclick = () => { A.pref.music = !A.pref.music; A.keep(); soundButtons(); if (A.pref.music) A.play(); else A.stop(); };
+$('#bs').onclick = () => { A.pref.fx = !A.pref.fx; A.keep(); soundButtons(); A.fx('tap'); };
+soundButtons();
+document.addEventListener('visibilitychange', () => { if (!A.c) return; if (document.hidden) A.c.suspend().catch(() => {}); else A.c.resume().catch(() => {}); });
+$('#app').addEventListener('click', e => { if (e.target.closest('#pz button')) A.fx('tap'); });
+
+/* ---------- Konfetti ---------- */
+const fc = $('#fx'), fg = fc.getContext('2d');
+let parts = [], fxOn = false;
+function burst(n = 90){
+  if (RM) return;
+  fc.width = innerWidth; fc.height = innerHeight;
+  const cols = ['#f4c44f', '#d62839', '#ffffff', '#3ddc84'];
+  for (let k = 0; k < n; k++) parts.push({x: innerWidth/2, y: innerHeight*.3, vx: (Math.random()-.5)*11, vy: -Math.random()*10-3, r: Math.random()*4+3, c: cols[k%4], a: Math.random()*6, va: (Math.random()-.5)*.3, life: 110+Math.random()*70, st: k%4 === 0});
+  if (!fxOn) { fxOn = true; requestAnimationFrame(fxLoop); }
+}
+function fxLoop(){
+  fg.clearRect(0, 0, fc.width, fc.height);
+  parts = parts.filter(p => p.life-- > 0);
+  for (const p of parts) {
+    p.vy += .22; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va;
+    fg.save(); fg.globalAlpha = Math.min(1, p.life/40); fg.translate(p.x, p.y); fg.rotate(p.a); fg.fillStyle = p.c;
+    if (p.st) { fg.beginPath(); for (let k = 0; k < 10; k++) { const q = k%2 ? p.r*.9 : p.r*2, a = Math.PI/5*k; fg.lineTo(q*Math.cos(a), q*Math.sin(a)); } fg.fill(); }
+    else fg.fillRect(-p.r, -p.r/2, p.r*2, p.r);
+    fg.restore();
+  }
+  if (parts.length) requestAnimationFrame(fxLoop); else { fxOn = false; fg.clearRect(0, 0, fc.width, fc.height); }
+}
+
 /* ---------- Schnee ---------- */
 const cv = $('#snow'), cx = cv.getContext('2d');
 let flakes = [];
 function size(){ cv.width = innerWidth; cv.height = innerHeight; flakes = Array.from({length: Math.min(70, innerWidth/8)}, () => ({x:Math.random()*cv.width, y:Math.random()*cv.height, r:Math.random()*2+.6, v:Math.random()*.5+.3})); }
 function snow(){ cx.clearRect(0,0,cv.width,cv.height); cx.fillStyle = 'rgba(255,255,255,.55)'; for (const f of flakes){ f.y += f.v; f.x += Math.sin(f.y/40)*.3; if (f.y > cv.height) { f.y = -4; f.x = Math.random()*cv.width; } cx.beginPath(); cx.arc(f.x,f.y,f.r,0,7); cx.fill(); } requestAnimationFrame(snow); }
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { size(); addEventListener('resize', size); snow(); }
+if (!RM) { size(); addEventListener('resize', size); snow(); }
 
 render();
 }

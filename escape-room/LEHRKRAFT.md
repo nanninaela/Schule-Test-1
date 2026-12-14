@@ -21,6 +21,14 @@ An den Stationen 1, 4 und 5 schreiben die Spielenden eine **Denkpause** (mindest
 
 Der Timer läuft nach 30 Minuten weiter („+mm:ss“), niemand fliegt raus. Der Fortschritt wird nur im Browser des jeweiligen Handys gespeichert. Ein Neuladen der Seite ist also kein Problem.
 
+## Bilder, Musik und Klänge
+
+- Jede Station hat ein eigenes bewegtes Bild (schwingende Lampe, brennende Kerzen, blinkende Lichterkette, fallende Münze, Radio mit Noten). Nach dem Lösen verändert sich das Bild: Die Kartons stehen im Regal, die Kerzen brennen, die Lichterkette leuchtet. Am Ende öffnet sich die Ausgangstür.
+- Richtige Lösungen werden mit Konfetti und einem Glockenklang belohnt, falsche mit einem kurzen Brummton.
+- **Klangeffekte** sind beim Start an, **Musik** ist aus. Beides lässt sich oben über die zwei runden Knöpfe (Note und Lautsprecher) schalten. Die Musik ist „Stille Nacht“ als leise Spieluhr. Sie wird im Gerät erzeugt und braucht keine Datei.
+- Wenn 25 Handys gleichzeitig klingen, kann es laut werden. Dann am besten ansagen: „Ton aus“ oder „Handys auf lautlos“. Bei stummgeschaltetem iPhone bleiben die Klänge ohnehin still.
+- Wer am Gerät „Bewegung reduzieren“ eingestellt hat, bekommt keine Animationen und kein Konfetti.
+
 ## Stationen, Inhalte und Lösungen
 
 | # | Ort | Thema | Rätsel | Lösung | Buchstabe |
