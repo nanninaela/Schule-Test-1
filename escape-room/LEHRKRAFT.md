@@ -1,6 +1,6 @@
 # Escape Room „Heiligabend im Kaufhaus“: Hinweise für die Lehrkraft
 
-**Fach:** Evangelische Religion · **Zielgruppe:** Kaufleute im Einzelhandel / Verkäufer, 1. Ausbildungsjahr (ca. 17–35 Jahre) · **Dauer:** ca. 45 Minuten · **Gerät:** eigenes Handy, Browser, Internet · **Anrede im Spiel:** Sie-Form
+**Fach:** Evangelische Religion · **Zielgruppe:** Kaufleute im Einzelhandel / Verkäufer, 1. Ausbildungsjahr (ca. 17–35 Jahre) · **Dauer:** ca. 5 Minuten Infotext + 30 Minuten Spiel · **Gerät:** eigenes Handy, Browser, Internet · **Anrede im Spiel:** Sie-Form
 
 ## Die Geschichte
 
@@ -11,12 +11,15 @@ Die Spielenden sind Azubis im fiktiven „Kaufhaus Morgenstern“. An Heiligaben
 | Zeit | Phase |
 |---|---|
 | 5 min | Einstieg: Link verteilen, Einzel- oder Partnerarbeit festlegen |
-| 40 min | Escape Room (6 Stationen à ca. 6 min, dazu das Finale) |
+| 5 min | Infotext lesen (im Spiel vor dem Start, die Uhr läuft noch nicht; alternativ ausgedruckt, siehe `INFOTEXT.md`) |
+| 30 min | Escape Room (6 Stationen à ca. 4 min, dazu das Finale) |
 | Folgestunde | Auswertung der „Denkpausen“ im Unterrichtsgespräch |
 
-Nach jedem Rätsel schreiben die Spielenden eine **Denkpause** (mindestens ein Satz). Am Ende sehen sie alle ihre Antworten und können sie kopieren oder einen Screenshot machen. Diese Antworten sind gut als Grundlage für das Unterrichtsgespräch geeignet.
+Vor dem Start lesen alle den **Infotext** (`INFOTEXT.md`, ca. 600 Wörter). Er enthält das Wissen für alle Rätsel. Im Spiel kann er nach dem Start nicht mehr geöffnet werden; der erste Tipp jeder Station verweist auf den passenden Abschnitt.
 
-Der Timer läuft nach 45 Minuten weiter („+mm:ss“), niemand fliegt raus. Der Fortschritt wird nur im Browser des jeweiligen Handys gespeichert. Ein Neuladen der Seite ist also kein Problem.
+An den Stationen 1, 4 und 5 schreiben die Spielenden eine **Denkpause** (mindestens ein Satz). Am Ende sehen sie alle ihre Antworten und können sie kopieren oder einen Screenshot machen. Diese Antworten sind gut als Grundlage für das Unterrichtsgespräch geeignet.
+
+Der Timer läuft nach 30 Minuten weiter („+mm:ss“), niemand fliegt raus. Der Fortschritt wird nur im Browser des jeweiligen Handys gespeichert. Ein Neuladen der Seite ist also kein Problem.
 
 ## Stationen, Inhalte und Lösungen
 
@@ -26,7 +29,7 @@ Der Timer läuft nach 45 Minuten weiter („+mm:ss“), niemand fliegt raus. Der
 | 2 | Deko-Abteilung | J. H. Wichern, Adventskranz, Diakonie | Rote Kerzen für 2026 zählen (29.11.–24.12.) | **22** (26 Tage minus 4 Sonntage) | U |
 | 3 | Spielwaren | Luther, Christkind statt Nikolaus, Heiligenverehrung | 5 Aussagen wahr/falsch | W – F – F – W – F | F |
 | 4 | Kasse 3 | Nächstenliebe (Mt 25,35–40), Brot für die Welt | 6 Satzhälften zuordnen | hungrig → essen · durstig → trinken · Fremder → aufgenommen · nackt → gekleidet · krank → besucht · Gefängnis → zu mir gekommen | R |
-| 5 | Warenauszeichnung | Weise aus dem Morgenland (Mt 2), Engelsgesang (Lk 2,14) | Caesar-Verschlüsselung, Verschiebung = Zahl der Geschenke | Verschiebung 3: **FRIEDE AUF ERDEN** | D |
+| 5 | Warenauszeichnung | Weise aus dem Morgenland (Mt 2), Engelsgesang (Lk 2,14) | Caesar-Verschlüsselung, Verschiebung = Zahl der Geschenke | Verschiebung 3: **FRIEDE** | D |
 | 6 | Pausenraum | Luthers Lied „Vom Himmel hoch“, Evangelium = gute Nachricht | Lückentext erste Strophe | Himmel – her – Mär – viel | E |
 | Finale | Personalausgang | Lk 2,10–11 | Buchstaben ordnen | **FREUDE** | – |
 
@@ -37,12 +40,11 @@ Der Timer läuft nach 45 Minuten weiter („+mm:ss“), niemand fliegt raus. Der
 
 ## Fragen der Denkpausen (für die Auswertung)
 
-1. Die Hirten hatten Nachtschicht. Was wünschen Sie sich, wenn Sie kurz vor Heiligabend arbeiten, von Kundschaft oder Vorgesetzten?
-2. Im Laden beginnt Weihnachten im September. Was geht verloren, wenn man auf nichts mehr warten muss?
-3. Was steht für Sie an Weihnachten im Mittelpunkt (Luther: Christus statt Gabenbringer, Handel: Umsatz)?
-4. Wo begegnen Ihnen im Laden oder davor Menschen, die Hilfe brauchen? Was könnte man konkret tun?
-5. „Friede auf Erden“ an der Kasse: eine stressige Situation aus dem Weihnachtsgeschäft und was hilft, ruhig zu bleiben.
-6. Evangelium heißt „gute Nachricht“. Welche gute Nachricht würden Sie jemandem bringen?
+1. Station 1: Die Hirten hatten Nachtschicht. Was wünschen Sie sich, wenn Sie kurz vor Heiligabend arbeiten, von Kundschaft oder Vorgesetzten?
+2. Station 4: Wo begegnen Ihnen im Laden oder davor Menschen, die Hilfe brauchen? Was könnte man konkret tun?
+3. Station 5: „Friede auf Erden“ an der Kasse: Was hilft Ihnen, in stressigen Situationen freundlich und ruhig zu bleiben?
+
+Weitere Impulse für das Gespräch: Was geht verloren, wenn der Lebkuchen schon im September im Regal steht (Wichern, Warten)? Was steht für Sie an Weihnachten im Mittelpunkt (Luther: Christus statt Gabenbringer)? Welche gute Nachricht würden Sie jemandem bringen (Evangelium)?
 
 ## Hinweise zu den Inhalten
 
